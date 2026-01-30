@@ -1,0 +1,13 @@
+@import './../../../../mixins.scss';
+
+app-beneficiaries{
+    ion-content{
+        >div.content{
+            @include content;
+
+            @media (max-width: 650px){
+                padding-bottom: 30px;
+            }
+        }
+    }
+}

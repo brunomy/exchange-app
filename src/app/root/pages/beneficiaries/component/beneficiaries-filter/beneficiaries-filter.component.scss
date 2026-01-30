@@ -1,0 +1,168 @@
+@import './../../../../../../mixins.scss';
+
+app-beneficiaries-filter{
+    >div{
+        @include flex-wrap;
+        align-items: center;
+        padding: 15px 0 0;
+        margin: 0 0 21px;
+
+        h1{
+            margin: 0;
+            width: 212px;
+            font-weight: 500;
+            font-size: 22px;
+            line-height: 22px;
+            letter-spacing: .8px;
+            color: #616161;
+            text-transform: uppercase;
+        }
+
+        button.filtro_mobile{
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 1px solid #C3C7D8;
+            width: 88px;
+            height: 29px;
+            border-radius: 5px;
+            padding: 0 13px 0 14px;
+            font-weight: 500;
+            font-size: 12px;
+            color: #A0A5BA;
+
+            &.active{
+                svg{
+                    &.filtro{
+                        display: none;
+                    }
+                    &.close_filtro{
+                        display: block;
+                    }
+                }
+            }
+
+            svg{
+                &.filtro{}
+                &.close_filtro{
+                    display: none;
+                }
+            }
+        }
+
+        >div{
+            @include flex-wrap;
+            align-items: center;
+
+            input{
+                width: 204px;
+                @include input_1;
+                padding: 0 12px 0 39px;
+                margin: 0 12px 0 0;
+                background-repeat: no-repeat;
+                background-position: 12px center;
+                background-image: url(./../../../../../../assets/icon/lupa_1.svg);
+                border-color: transparent;
+    
+                &[type="checkbox"]{
+                    display: none;
+    
+                    &:checked + label:before{
+                        background-image: url(./../../../../../../assets/icon/check.svg);
+                    }
+                }
+            }
+            select{
+                width: 125px;
+                @include select_1;
+                margin: 0 18px 0 0;
+                border-color: transparent;
+            }
+            label{
+                position: relative;
+                margin: 0;
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 22px;
+                color: #A0A5BA;
+                padding: 0 0 0 29px;
+    
+                &:before{
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    width: 21px;
+                    height: 21px;
+                    border: 1px solid #A0A5BA;
+                    border-radius: 3px;
+                    background-color: white;
+                    background-position: center;
+                    background-repeat: no-repeat;
+                    background-size: 11px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 758px){
+        >div{
+            h1{
+                width: 100%;
+                margin: 0 0 10px;
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 21px 25px;
+            margin: 0;
+
+            h1{
+                width: calc(100% - 88px);
+                margin: 0;
+                font-size: 18px;
+            }
+
+            button.filtro_mobile{
+                @include flex-wrap;
+            }
+    
+            >div{
+                width: 100%;
+                padding: 13px 0 0;
+                display: none;
+
+                &.active{
+                    @include flex-wrap;
+                }
+
+                input{
+                    width: calc(100% - 273px);
+                }
+            }
+        }
+    }
+    @media (max-width: 550px){
+        >div{
+            >div{
+                input{
+                    order: 2;
+                    width: 100%;
+                    margin: 0;
+                }
+                select{
+                    order: 1;
+                    width: 100%;
+                    margin: 0 0 12px;
+                }
+                label{
+                    order: 0;
+                    margin: 0 0 12px;
+                }
+            }
+        }
+    }
+}

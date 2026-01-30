@@ -1,0 +1,77 @@
+<div>
+  <div class="mobile_header" [class.warning]="warning">
+    <button class="fechar" (click)="fechar()"><svg xmlns="http://www.w3.org/2000/svg" width="17.691" height="17.689" viewBox="0 0 17.691 17.689"><g transform="translate(0 0)"><path d="M10.794,8.861l6.614-6.615a.969.969,0,0,0,0-1.368L16.828.3A.97.97,0,0,0,15.46.3L8.846,6.913,2.231.3A.969.969,0,0,0,.863.3L.283.878a.968.968,0,0,0,0,1.368L6.9,8.861.283,15.475a.97.97,0,0,0,0,1.369l.58.579a.969.969,0,0,0,1.368,0l6.615-6.614,6.614,6.614a.96.96,0,0,0,.684.282h0a.96.96,0,0,0,.684-.282l.58-.579a.97.97,0,0,0,0-1.368Z" transform="translate(0 -0.016)" fill="#0071ce"/></g></svg></button>
+    <label>Sent</label>
+    <h4>500,00 USD</h4>
+    <p>To <b>Douglas Oliveira Borges</b></p>
+  </div>
+
+  <div class="abas">
+    <button [class.active]="aba == 1" class="active" (click)="changeAba(1)">updates</button>
+    <button [class.active]="aba == 2" class="active" (click)="changeAba(2)">details</button>
+  </div>
+  <div class="abas_content">
+    <div class="aba_1" *ngIf="aba == 1">
+      <h4>Lorem ipsum dolor sit amet</h4>
+      <p>Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor</p>
+      <div class="buttons">
+        <div>
+          <button class="btn_1">pay now</button>
+          <button class="btn_2">lorem ipsum</button>
+        </div>
+        <button class="cancelar">cancelar</button>
+      </div>
+    </div>
+    <div class="aba_2" *ngIf="aba == 2">
+      <div class="beneficiario">
+        <h4>Detalhes Beneficiário</h4>
+        <div class="dados_content">
+          <label><b>NOME</b></label>
+          <p><b>Bruno Sersocima</b></p>
+
+          <label>País</label>
+          <p>Brazil</p>
+
+          <label>Método de entrega</label>
+          <p>Bank Account</p>
+
+          <label>Número Documento</label>
+          <p>CPF 52567721207</p>
+
+          <label>Banco</label>
+          <p>Banco do Brasil S.A.</p>
+
+          <label>Agência ou Código de Classificação</label>
+          <p>001</p>
+
+          <label>Conta</label>
+          <p>321654</p>
+
+          <label>Tipo de Conta </label>
+          <p>Current Account</p>
+        </div>
+      </div>
+      <div class="transferencia">
+        <h4>Detalhes Tranferência</h4>
+        <div class="dados_content">
+          <label>QUANTIA</label>
+          <p>USD 1.000,00</p>
+
+          <label>Valor em Real</label>
+          <p>R$ 5.112,12</p>
+
+          <label>Taxa</label>
+          <p>R$ 5,00</p>
+
+          <label>Taxa de Câmbio</label>
+          <p>R$ 5,112118</p>
+
+          <br><br>
+
+          <label><b>Total que você paga</b></label>
+          <p><b>R$ 5.131,55</b></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

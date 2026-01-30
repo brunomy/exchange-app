@@ -1,0 +1,31 @@
+<div [class.warning]="warning">
+  <div class="item_head" (click)="openDropdown()">
+    <div class="dados_content">
+      <div class="data">
+        <label>Data</label>
+        <span>16.06.2021</span>
+      </div>
+      <div class="transferencia">
+        <label>Transferência</label>
+        <span>150992</span>
+      </div>
+      <div class="beneficiario">
+        <label>Beneficiário</label>
+        <span>Alexander Benedit Oliver</span>
+      </div>
+      <div class="enviado">
+        <label>Enviado</label>
+        <span>24.000,00 USD</span>
+      </div>
+      <div class="recebido">
+        <label>Recebido</label>
+        <span>148.000,00 BRL</span>
+      </div>
+    </div>
+    <div class="status {{ status }}"></div>
+    <button class="dropdown" [class.active]="open"></button>
+  </div>
+
+  <app-dropdown-content *ngIf="open" [warning]="warning" (resposta)="close_edit($event)"></app-dropdown-content>
+</div>
+

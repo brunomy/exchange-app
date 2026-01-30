@@ -1,0 +1,166 @@
+@import './../../../../../../mixins.scss';
+
+app-sent-documents{
+    >div{
+        background: white;
+        border-radius: 14px;
+        padding: 22px 6px 17px;
+        margin: 0 0 33px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+        >div.head_carousel{
+            padding: 0 18px 20px;
+            @include flex-wrap;
+            justify-content: space-between;
+
+            h3{
+                text-transform: uppercase;
+                font-weight: 500;
+                font-size: 15px;
+                line-height: 22px;
+                letter-spacing: .8px;
+                color: #616161;
+                margin: 0;
+            }
+            .buttons{
+                position: relative;
+                @include flex-wrap;
+                width: 53px;
+                height: 25px;
+                
+                &:before{
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    width: 1px;
+                    height: 100%;
+                    background: #A0A5BA;
+                }
+
+                button{
+                    @include flex-wrap;
+                    justify-content: center;
+                    align-items: center;
+                    border: 1px solid #A0A5BA;
+                    width: 50%;
+                    height: 100%;
+                    background: transparent;
+
+                    &.prev{
+                        border-right: none;
+                    }
+                    &.next{
+                        border-left: none;
+                    }
+            
+                    svg{}
+                }
+            }
+        }
+
+        >div.carousel{
+            padding: 0 10px;
+
+            ion-slides{
+                ion-slide{
+                    padding: 0 9px;
+    
+                    >div{
+                        border: 1px dashed rgba(87, 87, 87, 0.4);
+                        border-radius: 10px;
+                        padding: 17px 25px 13px;
+    
+                        img{
+                            width: 100%;
+                            height: auto;
+                            margin: 0 0 3px;
+                        }
+                        p{
+                            font-size: 13px;
+                            line-height: 14px;
+                            color: #74798C;
+                            margin: 0;
+                            text-align: left;
+                        }
+                    }
+                }
+    
+                .swiper-pagination{
+                    position: relative;
+                    bottom: initial;
+                    margin: 20px 0 0;
+
+                    span{
+                        margin: 0 4px !important;
+                        width: 10px;
+                        height: 10px;
+                        background: #C9C9C9;
+                        border-radius: 50%;
+                        opacity: 1 !important;
+    
+                        &.swiper-pagination-bullet-active{
+                            background: #0071CE;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1200px){
+        >div{
+            >div.head_carousel{
+                .buttons{ display: none; }
+            }
+    
+            >div.carousel{
+                ion-slides{
+                    .swiper-wrapper{
+                        transform: initial !important;
+                        @include flex-wrap;
+                    }
+                    ion-slide{
+                        width: 210px !important;
+                        margin: 0 0 15px;
+                    }
+        
+                    .swiper-pagination{ display: none; }
+                }
+            }
+        }
+    }
+    @media (max-width: 735px){
+        >div{
+            padding: 20px 3px 50px 25px;
+            border-radius: 0;
+
+            >div.head_carousel{
+                padding: 0;
+
+                h3{
+                    margin: 0 0 20px;
+                }
+            }
+    
+            >div.carousel{
+                padding: 0;
+
+                ion-slides{
+                    ion-slide{
+                        width: auto !important;
+                        margin: 0 22px 35px 0;
+                        padding: 0;
+
+                        >div{
+                            padding: 0;
+                            width: 140px;
+                            border: none;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

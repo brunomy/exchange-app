@@ -1,0 +1,93 @@
+@import './../../../../../../mixins.scss';
+
+app-invite-content{
+    >div{
+        @include flex-wrap;
+        justify-content: space-between;
+        margin: 0 0 30px;
+
+        >div{
+            width: calc((100% - 45px) / 2);
+
+            >p{
+                font-weight: bold;
+                font-size: 18px;
+                line-height: 22px;
+                height: 22px;
+                color: #616161;
+                margin: 0 0 10px;
+            }
+
+            >div{
+                @include input_form;
+
+                label{
+                    color: #029C9E;
+                }
+
+                >div{
+                    margin: 0 0 10px;
+                }
+            }
+
+            button.adicionar{
+                @include flex-wrap;
+                align-items: center;
+                border: none;
+                background: transparent;
+                padding: 5px 10px 5px 0;
+
+                svg{
+                    margin: 0 11px 0 0;
+                }
+                span{
+                    font-weight: 500;
+                    font-size: 15px;
+                    line-height: 22px;
+                    text-decoration: underline;
+                    color: #616161;
+                }
+            }
+        }
+        button.enviar{
+            @include button_1(100%);
+            margin: 30px 0 0;
+        }
+    }
+
+    @media (max-width: 850px){
+        >div{
+            max-width: 500px;
+            margin: 0 auto 30px;
+
+            >div{
+                width: 100%;
+
+                &:first-child{
+                    margin: 0 0 10px;
+
+                    p{
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 0 25px 40px;
+
+            >div{
+                >div{
+                    >div{
+                        &.copy{
+                            input{
+                                font-size: 11px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

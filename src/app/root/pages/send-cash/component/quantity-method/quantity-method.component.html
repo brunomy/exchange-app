@@ -1,0 +1,56 @@
+<div>
+  <h2>QUANTO VOCÊ GOSTARIA DE TRANSFERIR</h2>
+
+  <div class="valor_content">
+    <div>
+      <label>Total enviado</label>
+      <app-money-input flag="brl"></app-money-input>
+    </div>
+
+    <div>
+      <label>Total enviado</label>
+      <app-money-input flag="usd"></app-money-input>
+    </div>
+  </div>
+
+  <div class="metodo_content">
+    <div>
+      <label>Método de entrega</label>
+      <div>
+        <select name="" id="">
+          <option value="">Bank account</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="voucher_content">
+      <label>Número do voucher</label>
+      <div>
+        <input type="text">
+        <button><svg xmlns="http://www.w3.org/2000/svg" width="38" height="34" viewBox="0 0 38 34"><g transform="translate(-588 -474)"><rect width="38" height="34" rx="10" transform="translate(588 474)" fill="#0071ce"/><path d="M10.16,8.938a5.645,5.645,0,1,0-1.223,1.224l3.685,3.685,1.224-1.224L10.16,8.938ZM5.624,9.52A3.894,3.894,0,1,1,9.518,5.626,3.9,3.9,0,0,1,5.624,9.52Z" transform="translate(600 483.998)" fill="#fff"/></g></svg></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="label_content">
+    <div>
+      <input type="radio" id="label_1" name="metodo">
+      <label for="label_1">
+        <h3>Remitec</h3>
+        <p class="desc_1">Payment<br>within <b>12h</b></p>
+        <p class="desc_2">Rates: 6.7919653</p>
+      </label>
+    </div>
+
+    <div>
+      <input type="radio" id="label_2" name="metodo">
+      <label for="label_2">
+        <h3>bit pesa</h3>
+        <p class="desc_1">Payment<br>within <b>24h</b></p>
+        <p class="desc_2">Rates: 6.7919653</p>
+      </label>
+    </div>
+  </div>
+
+  <button class="continuar" (click)="mudar_page(2)">continuar</button>
+</div>

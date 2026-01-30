@@ -1,0 +1,27 @@
+<ion-content>
+  <div class="content">
+
+      <div class="head_page" *ngIf="this.atual != 5">
+          <h1>envie dinheiro <span style="color: #0071CE;">agora</span></h1>
+          <div>
+              <p>As taxas de conversão irão se atualizar em:</p>
+              <div class="relogio">
+                  <span class="min">{{("00" + minutos).slice(-2)}}</span>:<span class="seg">{{("00" + segundos).slice(-2)}}</span>
+              </div>
+          </div>
+      </div>
+      
+      <app-phases [etapa]="etapa" [atual]="atual" *ngIf="this.atual != 5"></app-phases>
+
+      <div class="etapa_content">
+          <app-quantity-method (resposta)="mudar_atual($event)" *ngIf="this.atual == 1"></app-quantity-method>
+          <app-conformity (resposta)="mudar_atual($event)" *ngIf="this.atual == 2"></app-conformity>
+          <app-summary *ngIf="this.atual <= 2" [class.mobile_hide]="this.atual == 2"></app-summary>
+          <app-beneficiary-details (resposta)="mudar_atual($event)" *ngIf="this.atual == 3"></app-beneficiary-details>
+          <app-transfer-details (resposta)="mudar_atual($event)" *ngIf="this.atual == 4"></app-transfer-details>
+          <app-transfer-completed *ngIf="this.atual == 5"></app-transfer-completed>
+      </div>
+
+      <app-message-footer></app-message-footer>
+  </div>
+</ion-content>

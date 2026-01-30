@@ -1,0 +1,58 @@
+<div>
+  <div class="avatar" style="background-image: url({{avatar}});">
+    <input type="file" id="avatar" (change)="changeListener($event)">
+    <label for="avatar"><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" viewBox="0 0 44 44"><g transform="translate(5674 -1325)"><g transform="translate(-6094 969)"><circle cx="22" cy="22" r="22" transform="translate(420 356)" fill="#0071ce"/><path d="M17,14H14.984v0A1,1,0,0,1,15,12h.5a.5.5,0,0,0,.5-.5v-7a.5.5,0,0,0-.5-.5H12.171l-.585-.586L10.171,2H7.828L6.414,3.413,5.828,4H2.5a.5.5,0,0,0-.5.5v7a.5.5,0,0,0,.5.5H3a1,1,0,0,1,0,2H1a1,1,0,0,1-1-1V3A1,1,0,0,1,1,2H5L6.707.291A1.007,1.007,0,0,1,7.414,0h3.172a1.007,1.007,0,0,1,.707.292L13,2h4a1,1,0,0,1,1,1V13A1,1,0,0,1,17,14ZM9,5A4,4,0,1,1,5,9,4,4,0,0,1,9,5Zm0,6A2,2,0,1,0,7,9,2,2,0,0,0,9,11Z" transform="translate(433 371.001)" fill="#fff" fill-rule="evenodd"/></g></g></svg></label>
+  </div>
+
+  <div class="form_content">
+
+    <div class="item half_item">
+      <label>Nome completo</label>
+      <div>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="item half_item">
+      <label>Data de nascimento</label>
+      <div>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="item half_item">
+      <label>Gênero</label>
+      <div>
+        <select name="" id="">
+          <option value="">Masculino</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="item half_item">
+      <label>Telefone</label>
+      <div>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="item half_item">
+      <label>E-mail</label>
+      <div>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="item half_item">
+      <label>Idioma do sistema</label>
+      <div>
+        <select name="" id="">
+          <option value="">Portuguese - Brazil</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="enviar">Salvar alterações</button>
+
+  </div>
+</div>

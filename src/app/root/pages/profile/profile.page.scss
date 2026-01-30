@@ -1,0 +1,115 @@
+@import './../../../../mixins.scss';
+
+app-profile{
+    ion-content{
+        >div.content{
+            @include content;
+
+            h1{
+                @include title;
+            }
+
+            >.abas{
+                @include flex-wrap;
+
+                button{
+                    height: 40px;
+                    min-width: 170px;
+                    padding: 0 35px;
+                    border-radius: 10px 10px 0 0;
+                    background: #E3E3E3;
+                    color: #9F9F9F;
+                    margin: 0 10px 0 0;
+                    font-weight: 500;
+                    font-size: 12px;
+                    text-transform: uppercase;
+                    
+
+                    &.active{
+                        color: #0071CE;
+                        background: white;
+                    }
+                }
+            }
+            >.aba_content{
+                background: white;
+                border-radius: 0 14px 14px 14px;
+                box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+                margin: 0 0 85px;
+            }
+        }
+    }
+
+    @media (max-width: 1200px){
+        ion-content{
+            >div.content{
+                >.abas{
+                    button{
+                        min-width: 150px;
+                        padding: 0 20px;
+                        margin: 0 7px 0 0;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 750px){
+        ion-content{
+            >div.content{
+                >.abas{
+                    button{
+                        font-size: 11px;
+                        min-width: 100px;
+                        margin: 0 5px 0 0;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        ion-content{
+            >div.content{
+                padding: calc(21px + 70px) 25px 40px;
+
+                h1{
+                    font-size: 18px;
+                    margin: 0 0 20px;
+                }
+    
+                >.abas{
+                    display: grid;
+                    grid-template-columns: 160px calc(100% - 160px);
+
+                    button{
+                        width: 150px;
+                        font-size: 12px;
+                        min-width: 100px;
+                        margin: 0 0 11px;
+                        line-height: 13px;
+                        height: 60px;
+                        background: transparent;
+                        border: 1px solid #0071CE;
+                        border-radius: 10px;
+                        color: #0071CE;
+                        
+                        &.active{
+                            background: #0071CE;
+                            color: white;
+                        }
+                    }
+                }
+                >.aba_content{
+                    background: transparent;
+                    margin: 0;
+                }
+            }
+        }
+    }
+    @media (max-width: 550px){
+        ion-content{
+            >div.content{
+                padding: calc(21px + 83px) 25px 40px;
+            }
+        }
+    }
+}

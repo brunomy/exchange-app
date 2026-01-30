@@ -1,0 +1,56 @@
+@import './../../../../../../mixins.scss';
+
+app-my-address{
+    >div{
+        padding: 46px 58px 49px 43px;
+        @include animation_drop(.3s);
+
+        h2{
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 16px;
+            letter-spacing: .8px;
+            color: #0071CE;
+            margin: 0 0 30px;
+        }
+
+        >div{
+            @include flex-wrap;
+            justify-content: space-between;
+
+            >div.item{
+                width: 100%;
+                margin: 0 0 25px;
+
+                &.half_item{
+                    width: calc((100% - 15px) / 2);
+                }
+
+                @include input_form;
+            }
+            button.enviar{
+                @include button_1(210px);
+            }
+        }
+    }
+
+    @media (max-width: 650px){
+        >div{
+            padding: 25px 0 35px;
+    
+            >div{
+                >div.item{
+                    margin: 0 0 20px;
+
+                    &.half_item{
+                        width: 100%;
+                    }
+                }
+                button.enviar{
+                    width: 310px;
+                    margin: 0 auto;
+                }
+            }
+        }
+    }
+}

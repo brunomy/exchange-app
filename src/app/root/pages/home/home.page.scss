@@ -1,0 +1,9 @@
+@import './../../../../mixins.scss';
+
+app-home{
+    ion-content{        
+        >div.content{
+            @include content;
+        }
+    }
+}

@@ -1,0 +1,367 @@
+@import './../../../../../../../mixins.scss';
+
+app-transactions-item{
+    >div{
+        margin: 0 0 3px;
+        
+        &.warning .item_head{
+            padding: 0 0 0 66px;
+
+            background-image: url(./../../../../../../../assets/icon/transacao_list_item/warning.svg);
+            background-repeat: no-repeat;
+            background-position: 17px center;
+        }
+
+        .item_head{
+            background: #FFFFFF;
+            height: 77px;
+            @include flex-wrap;
+            align-items: center;
+            padding: 0 0 0 24px;
+            cursor: pointer;
+
+            *{
+                cursor: pointer;
+            }
+
+            .dados_content{
+                width: 78.5%;
+                height: 100%;
+                @include flex-wrap;
+
+                div{
+                    @include height_fitcontent;
+                    padding: 20px 0 0;
+
+                    &.data{
+                        width: 13%;
+
+                        span{
+                            font-size: 13px;
+                            line-height: 14px;
+                            font-weight: 500;
+                        }
+                    }
+                    &.transferencia{
+                        width: 15%;
+                    }
+                    &.beneficiario{
+                        width: 32%;
+                    }
+                    &.enviado{
+                        width: 20%;
+                        padding: 20px 0 0 25px;
+                        background-image: url(./../../../../../../../assets/icon/transacao_list_item/up.svg);
+                        background-position: left bottom;
+                        background-repeat: no-repeat;
+                    }
+                    &.recebido{
+                        width: 20%;
+                        padding: 20px 0 0 25px;
+                        background-image: url(./../../../../../../../assets/icon/transacao_list_item/down.svg);
+                        background-position: left bottom;
+                        background-repeat: no-repeat;
+                    }
+                    
+                    label{
+                        display: block;
+                        font-weight: 500;
+                        font-size: 12px;
+                        line-height: 13px;
+                        color: #AAAAAA;
+                        margin: 0 0 5px;
+                    }
+                    span{
+                        display: block;
+                        font-size: 15px;
+                        line-height: 17px;
+                        color: #323C47;
+                        margin: 0;
+                    }
+                }
+            }
+            .status{
+                position: relative;
+                width: 14.5%;
+
+                &.pendente:before{
+                    content: 'Pendente';
+                    border-color: #C50000;
+                    color: #C50000;
+                }
+                &.pago:before{
+                    content: 'Pago';
+                    border-color: #00CE4B;
+                    color: #00CE4B;
+                }
+                &.despachado:before{
+                    content: 'Despachado';
+                    border-color: #F1A529;
+                    color: #F1A529;
+                }
+
+                &:before{
+                    content: 'No status';
+                    position: absolute;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    @include flex-wrap;
+                    justify-content: center;
+                    align-items: center;
+                    width: 99px;
+                    height: 22px;
+                    border: 1px solid #323C47;
+                    border-radius: 4px;
+                    font-weight: 500;
+                    font-size: 11px;
+                    letter-spacing: .2px;
+                    color: #323C47;
+                }
+            }
+            button.dropdown{
+                position: relative;
+                width: 7%;
+                height: 100%;
+                background: transparent;
+                border: none;
+                border-left: 1px solid #EBEFF2;
+
+                &:before{
+                    content: '';
+                    position: absolute;
+                    width: 15px;
+                    height: 15px;
+                    left: 50%;
+                    top: 50%;
+                    transform: translate(-50%, -50%);
+                    background-image: url(./../../../../../../../assets/icon/transacao_list_item/select.svg);
+                    background-repeat: no-repeat;
+                    background-position: center;
+                }
+
+                &.active:before{ transform: translate(-50%, -50%) rotate(180deg); }
+            }
+        }
+    }
+
+    @media (max-width: 1250px){
+        >div{
+            &.warning .item_head{
+                padding: 0 0 0 47px;
+                background-position: 12px center;
+                background-size: 24px;
+            }
+    
+            .item_head{
+                .dados_content{
+                    width: calc(100% - 110px - 45px);
+
+                    div{
+                        &.data{
+                            width: 85px;
+                        }
+                        &.transferencia{
+                            width: 100px;
+                        }
+                        &.beneficiario{
+                            width: calc(100% - 85px - 100px - 135px - 135px);
+                        }
+                        &.enviado{
+                            width: 135px;
+                        }
+                        &.recebido{
+                            width: 135px;
+                        }
+                        
+                        span{
+                            font-size: 14px;
+                        }
+                    }
+                }
+                .status{
+                    width: 110px;
+
+                    &:before{
+                        width: 85px;
+                    }
+                }
+                button.dropdown{
+                    width: 45px;
+                }
+            }
+        }
+    }
+    @media (max-width: 1150px){
+        >div{
+            .item_head{
+                .dados_content{
+                    div{
+                        &.transferencia{ display: none; }
+                        &.beneficiario{
+                            width: calc(100% - 85px - 135px - 135px);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 800px){
+        >div{
+            .item_head{
+                .dados_content{
+                    width: calc(100% - 105px - 35px);
+
+                    div{
+                        &.data{
+                            width: 75px;
+
+                            span{
+                                font-size: 11px;
+                            }
+                        }
+                        &.beneficiario{
+                            width: calc(100% - 75px - 110px - 110px);
+
+                            span{
+                                font-size: 15px;
+                            }
+                        }
+                        &.enviado{
+                            width: 110px;
+                            background-size: 15px;
+                            padding: 20px 0 0 20px;
+                            background-position: left calc(100% - 1px);
+                        }
+                        &.recebido{
+                            width: 110px;
+                            background-size: 15px;
+                            padding: 20px 0 0 20px;
+                            background-position: left calc(100% - 1px);
+                        }
+                        
+                        label{
+                            font-size: 10px;
+                            margin: 0 0 3px;
+                        }
+                        span{
+                            font-size: 11px;
+                        }
+                    }
+                }
+                .status{
+                    width: 105px;
+                }
+                button.dropdown{
+                    width: 35px;
+                }
+            }
+        }
+    }
+    @media (max-width: 710px){
+        >div{
+            .item_head{
+                height: 85px;
+
+                .dados_content{
+                    width: calc(100% - 125px - 50px);
+                    height: auto;
+
+                    div{
+                        &.data{
+                            width: 100%;
+                            padding: 0;
+                        }
+                        &.beneficiario{
+                            width: 100%;
+                            padding: 3px 0 0;
+                        }
+                        &.enviado{
+                            padding: 5px 0 0 20px;
+                        }
+                        &.recebido{
+                            padding: 5px 0 0 20px;
+                        }
+                        
+                        label{ display: none; }
+                    }
+                }
+                .status{
+                    width: 125px;
+                }
+                button.dropdown{
+                    width: 50px;
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            &.warning .item_head{
+                padding: 23px 50px 16px 70px;
+                background-size: initial;
+                background-position: 30px 23px;
+            }
+    
+            .item_head{
+                position: relative;
+                padding: 23px 50px 16px 25px;
+                height: auto;
+
+                &:after{
+                    content: '';
+                    position: absolute;
+                    width: 14px;
+                    height: 10px;
+                    right: 24px;
+                    top: 50%;
+                    transform: translateY(-50%);
+                    background-image: url(./../../../../../../../assets/icon/beneficiario/arrow.svg);
+                    background-size: contain;
+                    background-repeat: no-repeat;
+
+                }
+
+                .dados_content{
+                    width: 100%;
+
+                    div{
+                        &.data{
+                            span{
+                                color: #AAAAAA;
+                            }
+                        }
+                        &.beneficiario{
+                            padding: 5px 0 3px;
+                        }
+                        &.enviado{
+                            width: auto;
+                            padding: 5px 22px 0 20px;
+                        }
+                        &.recebido{
+                            width: auto;
+                            padding: 5px 22px 0 20px;
+                        }
+                        
+                        span{
+                            color: #323C47;
+                        }
+                    }
+                }
+                .status{
+                    width: 100%;
+                    padding: 12px 0 0;
+
+                    &:before{
+                        width: 99px;
+                        position: relative;
+                        left: initial;
+                        top: initial;
+                        transform: initial;
+                    }
+                }
+                button.dropdown{ display: none; }
+            }
+        }
+    }
+}

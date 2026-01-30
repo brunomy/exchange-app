@@ -1,0 +1,97 @@
+@import './../../../../../../mixins.scss';
+
+app-invite-header{
+    >div{
+        @include flex-wrap;
+        padding: 25px 0 0;
+        margin: 0 0 54px;
+
+        >div{
+            width: 50%;
+
+            img{
+                display: block;
+                max-width: 100%;
+                margin: 0 0 0 auto;
+            }
+        
+            &.text_content{
+                padding: 65px 0 0 55px;
+
+                h1{
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 26px;
+                    letter-spacing: .8px;
+                    color: #000000;
+                    margin: 0 0 15px;
+                }
+                p{
+                    font-size: 18px;
+                    line-height: 22px;
+                    color: #616161;
+                    margin: 0;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1150px){
+        >div{
+            justify-content: center;
+            margin: 0 0 20px;
+        
+            >div{
+                width: auto;
+
+                img{
+                    width: 280px;
+                    margin: 0;
+                }
+            
+                &.text_content{
+                    padding: 50px 0 0 35px;
+                    width: 382px;
+                }
+            }
+        }
+    }
+    @media (max-width: 750px){
+        >div{
+            >div{
+                &.text_content{
+                    width: 100%;
+                    padding: 10px 0;
+
+                    h1{
+                        text-align: center;
+                    }
+                    p{
+                        text-align: center;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 34px 0 0;
+
+            >div{
+                img{
+                    width: 197px;
+                }
+            
+                &.text_content{
+                    h1{
+                        font-size: 22px;
+                    }
+                    p{
+                        font-size: 15px;
+                        line-height: 20px;
+                    }
+                }
+            }
+        }
+    }
+}

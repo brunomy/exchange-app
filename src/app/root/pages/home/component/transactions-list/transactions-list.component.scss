@@ -1,0 +1,31 @@
+@import './../../../../../../mixins.scss';
+
+app-transactions-list{
+    >div{
+        margin: 0 0 25px;
+
+        &.warning h2{ color: #C50000; }
+        
+        h2{
+            @include width_fitcontent;
+            margin: 0;
+            text-transform: uppercase;
+            font-weight: 500;
+            font-size: 13px;
+            line-height: 14px;
+            letter-spacing: .8px;
+            color: #0071CE;
+            padding: 12px 21px;
+            background: white;
+            border-radius: 10px 10px 0 0;
+        }
+    }
+
+    @media (max-width: 650px){
+        >div{
+            h2{
+                margin: 0 0 0 25px;
+            }
+        }
+    }
+}

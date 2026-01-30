@@ -1,0 +1,118 @@
+@import './../../../mixins.scss';
+
+app-mobile-menu{
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    background: white;
+    width: 100%;
+    transition: all .2s;
+
+    &.hide{
+        transform: translateY(80px);
+    }
+
+    >div.mobile_menu{
+        height: 50px;
+        width: 100%;
+        max-width: 550px;
+        margin: 0 auto;
+        @include flex-wrap;
+        box-shadow: 0 0 15px rgba(0, 0, 0, .10);
+
+        >div{
+            width: calc((100% - 50px)/2);
+            @include flex-wrap;
+            justify-content: space-around;
+
+            button{
+                &.beneficiarios{
+                    svg{
+                        bottom: 26px;
+                    }
+                }
+                &.more{
+                    svg{
+                        bottom: 28px;
+                    }
+                }
+            }
+        }
+
+        button{
+            position: relative;
+            font-size: 10px;
+            line-height: 11px;
+            text-align: center;
+            color: #90939F;
+            height: 50px;
+            padding: 20px 0 0;
+            background: transparent;
+
+            &.active{
+                color: #0071ce;
+
+                &.home, &.beneficiarios, &.convidar{
+                    svg{
+                        *{
+                            fill: #0071ce;
+                        }
+                    }
+                }
+
+                &.more{
+                    svg{
+                        *{
+                            stroke: #0071ce;
+                        }
+                    }
+                }
+            }
+
+            &.enviar{
+                width: 50px;
+            }
+        
+            svg{
+                position: absolute;
+                bottom: 25px;
+                left: 50%;
+                transform: translateX(-50%);
+            }
+        }
+    }
+    >div.more_content{
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: white;
+        padding: 38px 35px;
+
+        @include modal_header;
+
+        button.link{
+            position: relative;
+            display: block;
+            padding: 10px 10px 10px 45px;
+            margin: 0 0 25px;
+            font-weight: 500;
+            font-size: 17px;
+            color: #74798C;
+            background: transparent;
+
+            svg{
+                position: absolute;
+                left: 0;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+    }
+
+    @media (max-width: 991px){
+        display: block;
+    }
+}

@@ -1,0 +1,27 @@
+@import './../../../../mixins.scss';
+
+app-my-vouchers{
+    ion-content{
+        >div.content{
+            @include content;
+
+            h1{
+                @include title;
+            }
+        }
+    }
+
+    @media (max-width: 650px){
+        ion-content{
+            >div.content{
+                padding-bottom: 30px;
+                
+                h1{
+                    padding: 28px 25px 0;
+                    font-size: 18px;
+                    margin: 0 0 10px;
+                }
+            }
+        }
+    }
+}

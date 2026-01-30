@@ -1,0 +1,101 @@
+@import './../../../../../../mixins.scss';
+
+app-notifications{
+    >div{
+        padding: 46px 58px 49px 43px;
+        @include animation_drop(.3s);
+
+        .item{
+            width: 270px;
+            @include input_form;
+            margin: 0 0 32px
+        }
+        .checkbox_content{
+            @include flex-wrap;
+            justify-content: space-between;
+            padding: 0 0 30px;
+
+            >div{
+                width: 410px;
+
+                h2{
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 16px;
+                    letter-spacing: .8px;
+                    color: #0071CE;
+                    margin: 0 0 18px;
+                }
+                >div{
+                    margin: 0 0 10px;
+
+                    input{
+                        display: none;
+
+                        &:checked + label:before{
+                            background-image: url(./../../../../../../assets/icon/check.svg);
+                            background-position: center;
+                            background-repeat: no-repeat;
+                            background-size: 10px;
+                        }
+                    }
+                    label{
+                        display: block;
+                        position: relative;
+                        font-size: 14px;
+                        line-height: 15px;
+                        color: #616161;
+                        padding: 3px 0 5px 33px;
+
+                        &:before{
+                            content: '';
+                            position: absolute;
+                            left: 0;
+                            top: 0;
+                            width: 18px;
+                            height: 18px;
+                            border: 1px solid #C5C5C5;
+                            border-radius: 4px
+                        }
+                    }
+                }
+            }
+        }
+        button.enviar{
+            @include button_1(210px);
+        }
+    }
+
+    @media (max-width: 1250px){
+        >div{
+            .checkbox_content{
+                >div{
+                    width: 50%;
+                    padding: 0 20px 0 0;
+                }
+            }
+        }
+    }
+    @media (max-width: 900px){
+        >div{
+            .checkbox_content{
+                padding: 0;
+
+                >div{
+                    width: 100%;
+                    margin: 0 0 20px;
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 25px 0 35px;
+
+            button.enviar{
+                width: 310px;
+                margin: 0 auto;
+            }
+        }
+    }
+}

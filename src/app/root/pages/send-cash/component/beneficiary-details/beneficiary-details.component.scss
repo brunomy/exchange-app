@@ -1,0 +1,71 @@
+@import './../../../../../../mixins.scss';
+
+app-beneficiary-details{
+    width: 100%;
+
+    >div{
+        width: 100%;
+        padding: 30px 0 0;
+        @include animation_drop(.6s);
+
+        app-beneficiaries-filter{
+            div{
+                h1{
+                    margin: 0;
+                    width: 250px;
+                    font-weight: 500;
+                    font-size: 15px;
+                    line-height: 22px;
+                    letter-spacing: .8px;
+                    color: #616161;
+                    text-transform: uppercase;
+                }
+            }
+        }
+
+        .button_content{
+            @include flex-wrap;
+
+            button{
+                @include button_1(160px);
+
+                &.voltar{
+                    border: 1px solid #74798C;
+                    color: #74798C;
+                    background: transparent;
+                    justify-content: flex-end;
+
+                    @include hover_effect(#74798C);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 650px){
+        >div{
+            padding: 0 0 30px;
+
+            app-beneficiaries-filter{
+                >div{
+                    justify-content: space-between;
+                    padding: 0 25px 21px;
+
+                    h1{
+                        font-size: 13px;
+                        line-height: 15px;
+                        width: 220px;
+                    }
+                }
+            }
+
+            .button_content{
+                padding: 0 25px 20px;
+                margin: 0 auto;
+
+                button{
+                    width: 152px;
+                }
+            }
+        }
+    }
+}

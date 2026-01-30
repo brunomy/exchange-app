@@ -1,0 +1,236 @@
+@import "./../../mixins.scss";
+
+app-root{
+    header{
+        position: relative;
+        transition: all .2s;
+        display: block;
+        width: 100%;
+        height: 70px;
+        border-top: 4px solid #0071CE;
+        display: flex !important;
+        display: -webkit-flex !important;
+        -webkit-flex-wrap: wrap !important;
+        flex-wrap: wrap !important;
+        align-items: center;
+        justify-content: flex-end;
+        background: white;
+        z-index: 1;
+        padding: 0 37px 0 0;
+        transition: all .2s;
+        box-shadow: 0 4px 4px rgba(43, 45, 55, 0.01);
+
+        &.active{
+            padding: 0 87px 0 0;
+
+            button.sair{ display: none; }
+            .dados{ display: none; }
+            button.perfil{ display: none; }
+            button.fechar{
+                right: 17px;
+                bottom: -30px;
+                opacity: 1;
+                pointer-events: all;
+    
+                svg{}
+            }
+        }
+
+        img.logo{
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            transition: all .2s;
+            max-height: 100%;
+        }
+
+        .dados{
+            @include flex-wrap;
+            align-items: center;
+
+            p.nome{
+                margin: 0;
+                font-size: 14px;
+                color: #0071CE;
+            }
+            .image{
+                width: 32px;
+                height: 32px;
+                border-radius: 50%;
+                background-position: center;
+                background-size: cover;
+                margin: 0 0 0 12px;
+            }
+        }
+        ion-item{
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: #74798C;
+            padding: 5px;
+            margin: 0 0 0 30px;
+        }
+        button{
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            color: #74798C;
+            padding: 5px;
+            margin: 0 0 0 30px;
+            transition: all .2s;
+
+            &:hover{
+                color: #0071ce;
+            }
+        }
+
+        button.fechar{
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: none;
+            border-radius: 50%;
+            opacity: 0;
+            pointer-events: none;
+
+            svg{}
+        }
+    }
+
+    >div.mobile_modal{
+        display: none;
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 10;
+        background: white;
+        padding: 26px 30px;
+        transition: all .2s;
+        opacity: 0;
+        pointer-events: none;
+        @include modal_header;
+
+        &.active{
+            opacity: 1;
+            pointer-events: all;
+        }
+        
+        h2{
+            font-weight: bold;
+            font-size: 16px;
+            color: #0071CE;
+            margin: 0 0 15px;
+            padding: 0 50px 0 0;
+        }
+        button.modal_button{
+            display: block;
+            font-size: 16px;
+            color: #74798C;
+            padding: 5px 0;
+            border: none;
+            background: transparent;
+            margin: 0 0 15px;
+        }
+    }
+
+    ion-content{        
+        >div.content_root{
+            display: contents;
+
+            z-index: 1;
+            height: 100%;
+        }
+    }
+
+    @media (max-width: 990px){
+        header{
+            img.logo{
+                opacity: 1;
+                left: 20px;
+            }
+        }
+    }
+    @media (max-width: 700px){
+        header{
+            &.active{
+                padding: 0 100px 0 0;
+            }
+            img.logo{
+                left: 10px !important;
+            }
+    
+            button.sair, button.perfil{
+                display: none;
+            }
+            button.fechar{
+                right: 15px !important;
+                bottom: initial !important;
+                width: 50px;
+                height: 50px;
+            }
+        }
+
+        >div.mobile_modal{
+            display: block;
+        }
+    }
+    @media (max-width: 650px){
+        header{
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            &.hide{
+                top: -70px;
+            }
+        }
+    }
+    @media (max-width: 550px){
+        header{
+            border-top: 3px solid #0071CE;
+            height: 83px;
+            padding: 0 25px 0 0;
+            transition: all .2s;
+
+            &.hide{
+                top: -83px;
+            }
+
+            &.active{
+                height: 47px;
+                margin: 0 !important;
+
+                img.logo{
+                    display: none;
+                }
+                .dados{
+                    display: none;
+                }
+    
+                button.fechar{
+                    height: 100%;
+                    right: 0px !important;
+
+                    svg{
+                        width: 18px;
+                        height: auto;
+                    }
+                }
+            }
+    
+            img.logo{
+                left: 0 !important;
+            }
+    
+            .dados{
+                p.nome{ display: none; }
+            }
+        }
+    }
+}

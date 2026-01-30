@@ -1,0 +1,461 @@
+@import './../../../../../../mixins.scss';
+
+app-transfer-details{
+    width: 100%;
+
+    >div{
+        background: white;
+        border-radius: 14px;
+        padding: 30px 30px 45px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        @include animation_drop(.6s);
+
+        h2{
+            text-transform: uppercase;
+            font-size: 15px;
+            line-height: 22px;
+            letter-spacing: .8px;
+            color: #616161;
+            margin: 0 0 37px;
+        }
+      
+        .detalhes{
+            @include flex-wrap;
+            margin: 0 0 43px;
+
+            >div{
+                h4{
+                    height: 53px;
+                    padding: 0 0 0 73px;
+                    margin: 0 0 25px;
+                    @include flex-wrap;
+                    align-items: center;
+                    font-weight: bold;
+                    font-size: 14px;
+                    line-height: 16px;
+                    background-position: left center;
+                    background-repeat: no-repeat;
+                }
+
+                .dados_content{
+                    @include flex-wrap;
+                    font-size: 14px;
+                    line-height: 22px;
+                    color: #000000;
+
+                    label{
+                        display: block;
+                        margin: 0;
+                        width: 55%;
+                        line-height: 22px;
+                    }
+                    p{
+                        display: block;
+                        margin: 0;
+                        width: 45%;
+                    }
+                }
+
+                &.beneficiario{
+                    width: 475px;
+                    margin: 0 80px 0 0;
+
+                    h4{
+                        background-image: url(./../../../../../../assets/icon/transacao_list_item/beneficiario.svg);
+                    }
+                }
+                &.transferencia{
+                    width: 285px;
+
+                    h4{
+                        background-image: url(./../../../../../../assets/icon/transacao_list_item/transferencia.svg);
+                    }
+                }
+            }
+        }
+
+        .finalidade_referencia{
+            @include flex-wrap;
+            border-top: 1px solid #ECECEC;
+            border-bottom: 1px solid #ECECEC;
+            padding: 23px 0 41px;
+            
+            >div{
+                @include input_form;
+                width: 285px;
+                margin: 0 90px 0 0;
+
+                &:last-child{
+                    margin: 0;
+                }
+            }
+        }
+
+        .pagamento_content{
+            border-bottom: 1px solid #ECECEC;
+            padding: 41px 0 60px;
+
+            h3{
+                font-weight: 500;
+                font-size: 15px;
+                line-height: 22px;
+                letter-spacing: .8px;
+                color: #616161;
+                margin: 0 0 15px;
+            }
+            >div{
+                @include flex-wrap;
+
+                >div{
+                    margin: 0 24px 0 0;
+    
+                    input{
+                        display: none;
+    
+                        &:checked + label{
+                            border: 2px solid #00CE4B;
+                            position: relative;
+    
+                            &:before{
+                                content: '';
+                                position: absolute;
+                                width: 16px;
+                                height: 16px;
+                                border: 2px solid #00CE4B;
+                                border-radius: 50%;
+                                top: -7px;
+                                right: -9px;
+                                background-color: white;
+                                background-image: url(./../../../../../../assets/icon/check_2.svg);
+                                background-position: center;
+                                background-size: 10px;
+                                background-repeat: no-repeat;
+                            }
+    
+                            h3{
+                                color: #000000;
+                            }
+                            svg{
+                                *{
+                                    fill: #00CE4B;
+                                }
+                            }
+                        }
+                    }
+    
+                    label{
+                        position: relative;
+                        display: block;
+                        width: 190px;
+                        height: 132px;
+                        border: 2px solid rgba(191, 191, 191, 0.5);
+                        border-radius: 10px;
+                        padding: 82px 14px 19px;
+    
+                        h3{
+                            width: 100%;
+                            text-transform: uppercase;
+                            font-weight: 500;
+                            font-size: 16px;
+                            line-height: 22px;
+                            letter-spacing: .8px;
+                            margin: 0;
+                            color: #A0A5BA;
+                        }
+
+                        svg{
+                            position: absolute;
+                            left: 19px;
+                            top: 23px;
+                        }
+                    }
+                }
+            }
+        }
+
+        .pagamento_info{
+            >div{
+                position: relative;
+                padding: 60px 0 37px 157px;
+                max-width: 800px;
+                @include animation_drop(.3s);
+
+                svg{
+                    position: absolute;
+                    top: 41px;
+                    left: 0;
+                }
+                h4{
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 15px;
+                    line-height: 22px;
+                    letter-spacing: .8px;
+                    color: #616161;
+                    margin: 0 0 13px;
+                }
+
+                .info{
+                    @include flex-wrap;
+
+                    >div{
+                        width: 320px;
+                        font-size: 14px;
+                        line-height: 22px;
+                        color: #000000;
+                        margin: 0 0 23px;
+
+                        b{
+                            color: #000000;
+                        }
+                    }
+                }
+
+                .form_content{
+                    @include flex-wrap;
+                    justify-content: space-between;
+
+                    .item{
+                        width: 100%;
+                        margin: 0 0 23px;
+
+                        &.half_item{
+                            width: calc((100% - (12px * 2)) / 3);
+                        }
+
+                        @include input_form;
+                    }
+                }
+            }
+        }
+
+        .button_content{
+            @include flex-wrap;
+            justify-content: flex-end;
+
+            button{
+                @include button_1(160px);
+
+                &.voltar{
+                    margin: 0 7px 0 0;
+                    border: 1px solid #74798C;
+                    color: #74798C;
+                    background: transparent;
+                    justify-content: flex-end;
+
+                    @include hover_effect(#74798C);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 970px){
+        >div{
+            .detalhes{
+                justify-content: space-between;
+
+                >div{
+                    &.beneficiario{
+                        width: 450px;
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 870px){
+        >div{
+            h2{
+                margin: 0 0 25px;
+            }
+            
+            .detalhes{
+                >div{
+                    &.beneficiario{
+                        margin: 0 0 30px;
+                    }
+                    &.transferencia{
+                        width: 450px;
+                    }
+                }
+            }
+    
+            .finalidade_referencia{
+                >div{
+                    margin: 0 25px 0 0;
+                }
+            }
+    
+            .pagamento_info{
+                >div{
+                    .form_content{
+                        .item{
+                            &.half_item{
+                                width: calc((100% - (12px * 2)) / 2);
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 725px){
+        >div{
+            .finalidade_referencia{
+                >div{
+                    margin: 0 30px 15px 0;
+                }
+            }
+    
+            .pagamento_content{
+                padding: 40px 0;
+            }
+    
+            .pagamento_info{
+                >div{
+                    padding: 30px 0;
+
+                    svg{
+                        display: none;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 22px 25px 45px;
+
+            h2{
+                font-size: 13px;
+                line-height: 15px;
+                margin: 0 0 20px;
+            }
+            
+            .detalhes{
+                margin: 0 0 30px;
+
+                >div{
+                    width: 100%;
+                    max-width: 450px;
+
+                    h4{
+                        height: 40px;
+                        padding: 0 0 0 45px;
+                        margin: 0 0 10px;
+                        background-size: 34px;
+                        font-size: 13px;
+                        line-height: 14px;
+                    }
+
+                    .dados_content{
+                        font-size: 11px;
+                        line-height: 16px;
+
+                        label{
+                            line-height: 16px;
+                            width: 60%
+                        }
+                        p{
+                            width: 40%
+                        }
+                    }
+
+                    &.beneficiario{
+                        order: 1;
+                        margin: 0;
+                    }
+                    &.transferencia{
+                        width: 100%;
+                        order: 0;
+                        margin: 0 0 30px;
+                    }
+                }
+            }
+    
+            .finalidade_referencia{
+                padding: 23px 0 32px;
+
+                >div{
+                    margin: 0 0 17px;
+                }
+            }
+    
+            .pagamento_content{
+                padding: 35px 0 15px;
+
+                h3{
+                    font-size: 13px;
+                }
+                >div{
+                    justify-content: space-between;
+                    max-width: 350px;
+
+                    >div{
+                        margin: 0;
+
+                        label{
+                            width: 143px;
+                            height: 100px;
+                            margin: 0 0 24px;
+                            padding: 60px 14px 0;
+
+                            h3{
+                                font-size: 12px;
+                                line-height: 17px;
+                            }
+                            svg{
+                                height: auto;
+                                width: 32px;
+                                left: 14px;
+                                top: 17px;
+                            }
+                        }
+                    }
+                }
+            }
+    
+            .pagamento_info{
+                >div{
+                    padding: 24px 0 37px;
+
+                    h4{
+                        margin: 0 0 8px;
+                    }
+    
+                    .info{
+                        >div{
+                            margin: 0 0 5px;
+                        }
+                    }
+    
+                    .form_content{
+                        .item{
+                            margin: 0 0 15px;
+
+                            &.half_item{
+                                width: 100%;
+                            }
+                        }
+                    }
+                }
+            }
+    
+            .button_content{
+                max-width: 310px;
+                margin: 0 auto;
+                padding: 0 0 40px;
+                justify-content: space-between;
+
+                button{
+                    width: 152px;
+                    margin: 0;
+
+                    &.voltar{
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+}

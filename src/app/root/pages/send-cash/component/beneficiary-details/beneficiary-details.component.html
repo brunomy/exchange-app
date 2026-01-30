@@ -1,0 +1,14 @@
+<div>
+  <app-beneficiaries-filter title="selecione o Beneficiário"></app-beneficiaries-filter>
+
+  <app-add-beneficiaries></app-add-beneficiaries>
+
+  <app-beneficiary (resposta)="mudar_atual($event)"></app-beneficiary>
+  <app-beneficiary (resposta)="mudar_atual($event)"></app-beneficiary>
+  <app-beneficiary (resposta)="mudar_atual($event)"></app-beneficiary>
+  <app-beneficiary (resposta)="mudar_atual($event)"></app-beneficiary>
+
+  <div class="button_content">
+    <button class="voltar" (click)="mudar_atual(-1)">voltar</button>
+  </div>
+</div>

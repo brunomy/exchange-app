@@ -1,0 +1,212 @@
+@import './../../../../../../mixins.scss';
+
+app-phases{
+    >div{
+        @include flex-wrap;
+        margin: 0 0 35px;
+
+        .item{
+            position: relative;
+            width: 25%;
+
+            &:first-child{
+                width: calc(25%/2);
+
+                &:before{ display: none; }
+                &:after{
+                    width: 63%;
+                }
+
+                >div{
+                    margin: 0 auto 0 0;
+                }
+            }
+            &:last-child{
+                width: calc(25%/2);
+
+                >div{
+                    margin: 0 0 0 auto;
+                }
+
+                &:before{
+                    width: 63%;
+                }
+                &:after{ display: none; }
+            }
+
+            &:before{
+                content: '';
+                position: absolute;
+                left: 0;
+                top: 18px;
+                width: 50%;
+                height: 2px;
+                background: #C7C7C7;
+                transition: all .2s;
+            }
+            &:after{
+                content: '';
+                position: absolute;
+                right: 0;
+                top: 18px;
+                width: 50%;
+                height: 2px;
+                background: #C7C7C7;
+                transition: all .2s;
+            }
+        
+            &.active{
+                &:before{
+                    background: #0071CE;
+                }
+                &:after{
+                    background: #0071CE;
+                }
+
+                >div{
+                    >div{
+                        span{
+                            background: #0071CE;
+                        }
+                    }
+                    p{
+                        color: #0071CE;
+                    }
+                }
+            }
+            &.atual{
+                >div{
+                    >div{
+                        &:before{
+                            width: 100%;
+                            height: 100%;
+                        }
+                    }
+                }
+            }
+        
+            >div{
+                width: 80px;
+                margin: 0 auto;
+
+                >div{
+                    position: relative;
+                    z-index: 1;
+                    @include flex-wrap;
+                    align-items: center;
+                    justify-content: center;
+                    width: 39px;
+                    height: 39px;
+                    margin: 0 auto 11px;
+
+                    &:before{
+                        content: '';
+                        position: absolute;
+                        left: 50%;
+                        top: 50%;
+                        transform: translate(-50%, -50%);
+                        width: 50%;
+                        height: 50%;
+                        border: 2px solid #0071CE;
+                        border-radius: 50%;
+                        background: #F6F6F6;
+                        transition: all .2s;
+                    }
+
+                    span{
+                        position: relative;
+                        @include flex-wrap;
+                        align-items: center;
+                        justify-content: center;
+                        width: 30px;
+                        height: 30px;
+                        background: #C7C7C7;
+                        font-weight: bold;
+                        font-size: 16px;
+                        color: #FFFFFF;
+                        border-radius: 50%;
+                        transition: all .2s;
+                    }
+                }
+                p{
+                    font-size: 12px;
+                    line-height: 12px;
+                    color: #AFAFAF;
+                    text-align: center;
+                    margin: 0;
+                    transition: all .2s;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 850px){
+        >div{
+            .item{
+                >div{
+                    >div{
+                        width: 33px;
+                        height: 33px;
+                        margin: 0 auto 6px;
+    
+                        span{
+                            font-size: 14px;
+                            width: 24px;
+                            height: 24px;
+                        }
+                    }
+                    p{
+                        font-size: 10px;
+                        line-height: 11px;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            margin: 0 0 30px;
+
+            .item{
+                width: calc(100% / 5) !important;
+
+                &:first-child{
+                    >div{
+                        margin: 0 auto;
+                    }
+                }
+                &:last-child{
+                    >div{
+                        margin: 0 auto;
+                    }
+    
+                }
+    
+                &:before{
+                    display: none;
+                }
+                &:after{
+                    width: 100% !important;
+                    left: 60% !important;
+                    top: 13px;
+                    right: initial;
+                }
+            
+                >div{
+                    >div{
+                        width: 28px;
+                        height: 28px;
+    
+                        span{
+                            font-size: 11px;
+                            width: 22px;
+                            height: 22px;
+                        }
+                    }
+                    p{ display: none; }
+                }
+            }
+        }
+    }
+}
+

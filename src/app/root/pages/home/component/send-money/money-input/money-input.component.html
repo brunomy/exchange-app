@@ -1,0 +1,35 @@
+<div>
+  <div class="bandeira_icon"><img src="assets/icon/bandeiras/{{flag}}.svg" alt=""></div>
+  <input type="text" placeholder="0,00">
+  <button class="select" (click)="open_select()">{{flag}}</button>
+
+  <div class="select_content" [class.open]="select_open">
+    <input type="text" placeholder="Filter search">
+    <ion-list>
+      <ion-item lines="none" (click)="change_coin('brl')">
+        <img src="assets/icon/bandeiras/brl.svg" alt=""> Brazil - BRL
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('usd')">
+        <img src="assets/icon/bandeiras/usd.svg" alt=""> United States - USD
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('brl')">
+        <img src="assets/icon/bandeiras/brl.svg" alt=""> Brazil - BRL
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('usd')">
+        <img src="assets/icon/bandeiras/usd.svg" alt=""> United States - USD
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('brl')">
+        <img src="assets/icon/bandeiras/brl.svg" alt=""> Brazil - BRL
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('usd')">
+        <img src="assets/icon/bandeiras/usd.svg" alt=""> United States - USD
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('brl')">
+        <img src="assets/icon/bandeiras/brl.svg" alt=""> Brazil - BRL
+      </ion-item>
+      <ion-item lines="none" (click)="change_coin('usd')">
+        <img src="assets/icon/bandeiras/usd.svg" alt=""> United States - USD
+      </ion-item>
+    </ion-list>
+  </div>
+</div>

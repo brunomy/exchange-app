@@ -1,0 +1,304 @@
+@import './../../../../../../mixins.scss';
+
+app-quantity-method{
+    >div{
+        background: white;
+        padding: 30px 29px 64px;
+        width: 763px;
+        border-radius: 14px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        @include animation_drop(.6s);
+
+        h2{
+            font-weight: 500;
+            font-size: 15px;
+            line-height: 22px;
+            letter-spacing: .8px;
+            color: #616161;
+            margin: 0 0 17px;
+        }
+        .valor_content{
+            @include flex-wrap;
+            justify-content: space-between;
+            margin: 0 0 24px;
+
+            >div{
+                width: calc((100% - 25px) / 2);
+
+                label{
+                    display: block;
+                    margin: 0 0 5px;
+                    font-size: 14px;
+                    line-height: 16px;
+                    color: #74798C;
+                }
+                .input_item{
+                    border: 1px solid #D4D4D4;
+                    border-radius: 10px;
+                    padding: 0 6px 0 0;
+                    @include input_bandeira;
+                }
+            }
+        }
+        .metodo_content{
+            @include flex-wrap;
+            justify-content: space-between;
+            margin: 0 0 46px;
+
+            >div{
+                width: calc((100% - 25px) / 2);
+                @include input_form;
+
+                &.voucher_content{
+                    >div{
+                        position: relative;
+
+                        input{
+                            padding-right: 55px;
+                        }
+
+                        button{
+                            padding: 0;
+                            background: transparent;
+                            position: absolute;
+                            right: 5px;
+                            top: 50%;
+                            transform: translateY(-50%);
+                        }
+                    }
+                }
+
+                label{
+                    color: #74798C;
+                }
+            }
+        }
+        .label_content{
+            @include flex-wrap;
+            margin: 0 0 47px;
+
+            >div{
+                margin: 0 30px 0 0;
+
+                input{
+                    display: none;
+
+                    &:checked + label{
+                        border: 2px solid #00CE4B;
+                        position: relative;
+
+                        &:before{
+                            content: '';
+                            position: absolute;
+                            width: 16px;
+                            height: 16px;
+                            border: 2px solid #00CE4B;
+                            border-radius: 50%;
+                            top: -7px;
+                            right: -9px;
+                            background-color: white;
+                            background-image: url(./../../../../../../assets/icon/check_2.svg);
+                            background-position: center;
+                            background-size: 10px;
+                            background-repeat: no-repeat;
+                        }
+
+                        h3{
+                            color: #000000;
+                        }
+                        p{
+                            &.desc_1{
+                                color: #959595;
+                            }
+                            &.desc_2{
+                                color: #616161;
+                            }
+                        }
+                    }
+                }
+
+                label{
+                    display: block;
+                    width: 190px;
+                    height: 132px;
+                    border: 2px solid rgba(191, 191, 191, 0.5);
+                    border-radius: 10px;
+                    padding: 23px 14px 19px;
+                    @include flex-wrap;
+                    flex-direction: column;
+                    justify-content: space-between;
+
+                    h3{
+                        width: 100%;
+                        text-transform: uppercase;
+                        font-weight: 500;
+                        font-size: 16px;
+                        line-height: 22px;
+                        letter-spacing: .8px;
+                        margin: 0;
+                        color: #A0A5BA;
+                    }
+                    p{
+                        width: 100%;
+                        font-size: 14px;
+                        line-height: 15px;
+                        margin: 0;
+                        color: #A0A5BA;
+                    }
+                }
+            }
+        }
+        button.continuar{ @include button_1(100%); }
+    }
+}
+
+@media (max-width: 1250px){
+    app-quantidade-metodo{
+        width: calc(100% - 405px);
+
+        >div{
+            width: 100%;
+        }
+    }
+}
+@media (max-width: 1100px){
+    app-quantidade-metodo{
+        width: calc(100% - 350px);
+
+        >div{
+            padding: 30px 29px 45px;
+
+            .valor_content{
+                >div{
+                    width: calc((100% - 15px) / 2);
+                }
+            }
+            .metodo_content{
+                >div{
+                    width: calc((100% - 15px) / 2);
+                }
+            }
+            .label_content{
+                >div{
+                    margin: 0 20px 0 0;
+                }
+            }
+        }
+    }
+}
+@media (max-width: 1000px){
+    app-quantidade-metodo{
+        >div{
+            .valor_content{
+                margin: 0 0 10px;
+                
+                >div{
+                    width: 100%;
+                    margin: 0 0 10px;
+                }
+            }
+            .metodo_content{
+                margin: 0 0 25px;
+
+                >div{
+                    width: 100%;
+                    margin: 0 0 10px;
+                }
+            }
+            .label_content{
+                margin: 0 0 30px;
+
+                >div{
+                    margin: 0 24px 0 0;
+
+                    input{
+                        &:checked + label{
+                            &:before{
+                                width: 15px;
+                                height: 15px;
+                                background-size: 9px;
+                            }
+                        }
+                    }
+    
+                    label{
+                        width: 143px;
+                        height: 100px;
+                        padding: 13px 15px 11px;
+
+                        h3{
+                            font-size: 14px;
+                        }
+                        p{
+                            font-size: 12px;
+                            line-height: 13px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+@media (max-width: 850px){
+    app-quantidade-metodo{
+        order: 1;
+        width: 100%;
+
+        >div{
+            .valor_content{
+                >div{
+                    width: calc((100% - 25px) / 2);
+                }
+            }
+            .metodo_content{
+                >div{
+                    width: calc((100% - 25px) / 2);
+                }
+            }
+        }
+    }
+}
+@media (max-width: 650px){
+    app-quantidade-metodo{
+        >div{
+            border-radius: 0;
+            padding: 30px 25px 35px;
+            margin: 0 0 40px;
+
+            h2{
+                font-size: 13px;
+                line-height: 15px;
+            }
+            .valor_content{
+                >div{
+                    width: 100%;
+
+                    label{
+                        font-size: 13px;
+                        line-height: 14px;
+                    }
+                }
+            }
+            .metodo_content{
+                margin: 0 0 20px;
+                
+                >div{
+                    width: 100%;
+
+                    label{
+                        font-size: 13px;
+                        line-height: 14px;
+                    }
+                }
+            }
+            .label_content{
+                justify-content: space-between;
+                margin: 0 0 20px;
+
+                >div{
+                    margin: 0 0 10px;
+                }
+            }
+        }
+    }
+}

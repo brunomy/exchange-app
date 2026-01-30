@@ -1,0 +1,78 @@
+<button class="mobile_button" [class.checked]="file_1 != '' && file_2 != '' " (click)="open_modal()">{{ title }}</button>
+
+<div [class.open]="open">
+  <div class="mobile_header">
+    <button class="fechar" (click)="close_modal()"><svg xmlns="http://www.w3.org/2000/svg" width="17.691" height="17.689" viewBox="0 0 17.691 17.689"><g transform="translate(0 0)"><path d="M10.794,8.861l6.614-6.615a.969.969,0,0,0,0-1.368L16.828.3A.97.97,0,0,0,15.46.3L8.846,6.913,2.231.3A.969.969,0,0,0,.863.3L.283.878a.968.968,0,0,0,0,1.368L6.9,8.861.283,15.475a.97.97,0,0,0,0,1.369l.58.579a.969.969,0,0,0,1.368,0l6.615-6.614,6.614,6.614a.96.96,0,0,0,.684.282h0a.96.96,0,0,0,.684-.282l.58-.579a.97.97,0,0,0,0-1.368Z" transform="translate(0 -0.016)" fill="#0071ce"/></g></svg></button>
+  </div>
+
+  <div class="title_select">
+    <h3>{{ title }}</h3>
+
+    <div>
+      <select name="" id="" [(ngModel)]="type_document">
+        <option value="0">Passport</option>
+        <option value="1">European Driving Licence</option>
+        <option value="2">Proof of Address</option>
+      </select>
+    </div>
+  </div>
+  <div class="images_content">
+    <p *ngIf="type_document == 0">Envie uma foto ou a cópia digitalizada do seu passaporte.</p>
+    <p *ngIf="type_document == 1">Envie uma foto ou a cópia digitalizada da sua carteira de motorista (CNH).</p>
+    <p *ngIf="type_document == 2">Envie uma foto ou a cópia digitalizada do seu comprovante de endereço.</p>
+
+    <div class="images">
+      <div class="img_1" [class.full_width]="type_document != 1">
+        <input type="file" id="img_{{id}}_1" (change)="changeListener($event, 1)">
+        <label for="img_{{id}}_1" [class.active]="img_1 != ''">
+          <span *ngIf="img_1 == '' && type_document == 0">Envie uma foto do passaporte</span>
+          <span *ngIf="img_1 != '' && type_document == 0" class="imagem_enviada">Foto do passaporte</span>
+
+          <span *ngIf="img_1 == '' && type_document == 1">Envie uma foto da frente da sua carteira de motorista</span>
+          <span *ngIf="img_1 != '' && type_document == 1" class="imagem_enviada">Frente da sua carteira de motorista</span>
+
+          <span *ngIf="img_1 == '' && type_document == 2">Envie uma foto do comprovante de endereço</span>
+          <span *ngIf="img_1 != '' && type_document == 2" class="imagem_enviada">Foto do comprovante de endereço</span>
+
+          <img src="{{ img_1 }}" alt="" *ngIf="img_1 != ''">
+        </label>
+      </div>
+
+      <div class="img_2" *ngIf="type_document == 1">
+        <input type="file" id="img_{{id}}_2" (change)="changeListener($event, 2)">
+        <label for="img_{{id}}_2" [class.active]="img_2 != ''">
+          <span *ngIf="img_2 == ''">Envie uma foto do verso da sua carteira de motorista</span>
+          <span *ngIf="img_2 != ''" class="imagem_enviada">Verso da sua carteira de motorista</span>
+          <img src="{{ img_2 }}" alt="" *ngIf="img_2 != ''">
+        </label>
+      </div>
+    </div>
+  </div>
+  <div class="input_content" *ngIf="type_document != 2">
+    <div class="item">
+      <label>Issue country</label>
+      <div class="pais">
+        <img src="assets/icon/paises/{{pais}}.svg" alt="">
+        <select name="" id="" [(ngModel)]="pais">
+          <option value="br">Brasil</option>
+          <option value="eu">Estados unidos</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="item">
+      <label>Document number</label>
+      <div>
+        <input type="text">
+      </div>
+    </div>
+
+    <div class="item">
+      <label>Expire date</label>
+      <div>
+        <input type="date" pattern="[0-9]{4}-[0-9]{2}-[0-9]{2}" list="false">
+      </div>
+    </div>
+  </div>
+  <button class="enviar" (click)="enviar()">Enviar</button>
+</div>

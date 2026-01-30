@@ -1,0 +1,17 @@
+<div>
+  <h1>{{title}}</h1>
+  <button class="filtro_mobile" (click)="open_filtro()" [class.active]="filtro_open">
+    Filtrar
+    <svg class="filtro" xmlns="http://www.w3.org/2000/svg" width="12.079" height="9.154" viewBox="0 0 12.079 9.154"><g transform="translate(-174.667 -107.826)"><g transform="translate(166 88.493)"><path d="M20.746,20.213a.88.88,0,0,1-.88.88H9.547a.88.88,0,0,1-.88-.88h0a.88.88,0,0,1,.88-.88H19.866a.88.88,0,0,1,.88.88Z" fill="#a0a5ba"/><path d="M27.824,45.516a.88.88,0,0,1-.88.88h-7.4a.88.88,0,0,1-.88-.88h0a.88.88,0,0,1,.88-.88h7.4a.88.88,0,0,1,.88.88Z" transform="translate(-8.539 -21.606)" fill="#a0a5ba"/><path d="M38.44,70.818a.88.88,0,0,1-.88.88H34.547a.88.88,0,0,1-.88-.88h0a.88.88,0,0,1,.88-.88H37.56a.88.88,0,0,1,.88.88Z" transform="translate(-21.347 -43.211)" fill="#a0a5ba"/></g></g></svg>
+    <svg class="close_filtro" xmlns="http://www.w3.org/2000/svg" width="8.845" height="8.845" viewBox="0 0 8.845 8.845"><g transform="translate(-176.667 -107.826)"><g transform="translate(176.667 107.826)"><g transform="translate(0 0)"><path d="M5.4,4.438,8.7,1.131a.485.485,0,0,0,0-.684l-.29-.29a.485.485,0,0,0-.684,0L4.423,3.464,1.116.157a.485.485,0,0,0-.684,0l-.29.29a.484.484,0,0,0,0,.684L3.449,4.438.142,7.746a.485.485,0,0,0,0,.684l.29.29a.485.485,0,0,0,.684,0L4.423,5.412,7.73,8.719a.48.48,0,0,0,.342.141h0a.48.48,0,0,0,.342-.141l.29-.29a.485.485,0,0,0,0-.684Z" transform="translate(0 -0.016)" fill="#a0a5ba"/></g></g></g></svg>
+  </button>
+
+  <div [class.active]="filtro_open">
+    <input type="text" placeholder="Faça uma busca">
+    <select name="" id="">
+      <option value="">Filtrar por</option>
+    </select>
+    <input type="checkbox" id="inativos">
+    <label for="inativos">Ocultar inativos</label>
+  </div>
+</div>

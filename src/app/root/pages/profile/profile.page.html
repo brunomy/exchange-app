@@ -1,0 +1,21 @@
+<ion-content [scrollEvents]="true" (ionScroll)="logScrolling($event)">
+  <div class="content">
+    <h1>meu perfil</h1>
+
+    <div class="abas">
+      <button [class.active]="aba == 1" (click)="change_aba(1)">Informações pessoais</button>
+      <button [class.active]="aba == 2" (click)="change_aba(2)">Meu endereço</button>
+      <button [class.active]="aba == 3" (click)="change_aba(3)">Alterar senha</button>
+      <button [class.active]="aba == 4" (click)="change_aba(4)">Notificações</button>
+    </div>
+
+    <div class="aba_content">
+      <app-personal-info *ngIf="aba == 1"></app-personal-info>
+      <app-my-address *ngIf="aba == 2"></app-my-address>
+      <app-change-password *ngIf="aba == 3"></app-change-password>
+      <app-notifications *ngIf="aba == 4"></app-notifications>
+    </div>
+
+    <app-message-footer></app-message-footer>
+  </div>
+</ion-content>

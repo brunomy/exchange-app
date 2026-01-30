@@ -1,0 +1,90 @@
+@import './../../../../mixins.scss';
+
+app-send-cash{
+    ion-content{
+        .content{
+            @include content;
+            max-width: 1270px;
+            padding: 50px 35px 50px;
+
+            >div.head_page{
+                @include flex-wrap;
+                justify-content: space-between;
+                align-items: center;
+                margin: 0 0 25px;
+
+                h1{
+                    text-transform: uppercase;
+                    font-weight: 500;
+                    font-size: 22px;
+                    line-height: 22px;
+                    letter-spacing: .8px;
+                    color: #616161;
+                    margin: 0;
+                }
+                >div{
+                    @include flex-wrap;
+                    align-items: center;
+
+                    p{
+                        width: 152px;
+                        font-weight: 500;
+                        font-size: 13px;
+                        line-height: 13px;
+                        color: #74798C;
+                        text-align: right;
+                        margin: 0;
+                    }
+                    >div.relogio{
+                        width: 56px;
+                        font-weight: 500;
+                        font-size: 22px;
+                        text-align: center;
+                        color: #74798C;
+                        margin: 0 0 0 15px;
+                    }
+                }
+            }
+
+            >div.etapa_content{
+                @include flex-wrap;
+                justify-content: space-between;
+            }
+        }
+    }
+
+    @media (max-width: 650px){
+        ion-content{
+            .content{
+                >div.head_page{
+                    padding: 30px 25px 15px;
+                    margin: 0 0 7px;
+
+                    h1{
+                        width: 100%;
+                        font-size: 18px;
+                        margin: 0 0 3px;
+                    }
+                    >div{
+                        p{
+                            width: 257px;
+                        }
+                        >div.relogio{
+                            width: auto;
+                            font-size: 13px;
+                            font-weight: bold;
+                            margin: 0 0 0 5px;
+                        }
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 550px){
+        ion-content{
+            .content{
+                padding: 47px 0 0;
+            }
+        }
+    }
+}

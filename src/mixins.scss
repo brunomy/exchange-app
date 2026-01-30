@@ -1,0 +1,323 @@
+@import './animation.scss';
+
+@mixin limitar_linhas($i) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: $i;
+    /* number of lines to show */
+    -webkit-box-orient: vertical;
+}
+
+@mixin width_fitcontent {
+    width: fit-content;
+    width: -webkit-fit-content;
+    width: -moz-fit-content;
+    width: -o-fit-content;
+    // display: table;
+}
+
+@mixin height_fitcontent {
+    height: fit-content;
+    height: -webkit-fit-content;
+    height: -moz-fit-content;
+    height: -o-fit-content;
+    // display: table;
+}
+
+@mixin label_radio {
+    label.content_item {
+        width: 100%;
+        position: relative;
+        background: white;
+        padding: 14px 0;
+        box-shadow: 0px 0px 4px #00000061;
+        border-radius: 10px;
+        .input-radio {
+            @include width_fitcontent;
+            margin: auto 0 auto 15px;
+            input[type=radio],
+            input[type=checkbox] {
+                display: none;
+                /* Esconde os inputs */
+            }
+            label {
+                cursor: pointer;
+                pointer-events: none;
+            }
+            input[type="radio"]+label:before,
+            input[type="checkbox"]+label:before {
+                border: 1px solid #313131;
+                content: "";
+                display: inline-block;
+                font: 16px/1em sans-serif;
+                height: 30px;
+                margin: 0 .25em 0 0;
+                padding: 0;
+                vertical-align: top;
+                width: 30px;
+                border-radius: 24px;
+            }
+            input[type="radio"]:checked+label:before,
+            input[type="checkbox"]:checked+label:before {
+                content: "";
+                text-align: center;
+                background: url(../img/servicos/confirm.svg);
+                background-repeat: no-repeat;
+                background-position: center;
+            }
+            input[type="radio"]:checked+label:after,
+            input[type="checkbox"]:checked+label:after {
+                font-weight: bold;
+            }
+        }
+        p {
+            position: absolute;
+            top: 50%;
+            left: 65px;
+            transform: translateY(-50%);
+            font-family: notosans-regular;
+            font-size: 14px;
+            color: #4F4F4F;
+            line-height: 15px;
+            padding-right: 20px;
+        }
+    }
+}
+
+@mixin inverter {
+    -moz-transform: scaleX(-1);
+    -o-transform: scaleX(-1);
+    -webkit-transform: scaleX(-1);
+    transform: scaleX(-1);
+}
+
+@mixin inverter_normal {
+    -moz-transform: initial;
+    -o-transform: initial;
+    -webkit-transform: initial;
+    transform: initial;
+}
+
+@mixin flex-wrap {
+    display: flex;
+    display: -webkit-flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+}
+
+@mixin alterar_ordem_itens {
+    display: flex;
+    flex-direction: column;
+    //usar order: x; nos elementos
+}
+
+//COMPONENTS
+@mixin title {
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 22px;
+    line-height: 22px;
+    letter-spacing: .8px;
+    color: #616161;
+    margin: 0 0 26px;
+}
+
+@mixin content {
+    padding: 30px 35px;
+    max-width: 1030px;
+    min-height: calc(100% - 106px);
+    height: auto;
+    position: relative;
+    margin: 0 auto 106px;
+    @include animation_drop(.3s);
+
+    @media (max-width: 991px){
+        margin: 0 auto 206px;
+    }
+    @media (max-width: 650px){
+        padding: 70px 0 0;
+    }
+    @media (max-width: 550px){
+        padding: 83px 0 0;
+    }
+}
+
+@mixin select_1 {
+    height: 29px;
+    padding: 0 20px 0 12px;
+    background-image: url(./assets/icon/select_2.svg);
+    background-repeat: no-repeat;
+    background-position: calc(100% - 10px) center;
+    border: 1px solid #C3C7D8;
+    background-color: #FFFFFF;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 12px;
+    color: #A0A5BA;
+}
+
+@mixin input_1 {
+    height: 29px;
+    border: 1px solid #C3C7D8;
+    background-color: #FFFFFF;
+    border-radius: 5px;
+    font-weight: 500;
+    font-size: 12px;
+    color: #A0A5BA;
+    padding: 0 12px;
+
+    &::placeholder{
+        color: #A0A5BA;
+    }
+}
+
+@mixin input_bandeira{
+    height: 50px;
+    @include flex-wrap;
+
+    .bandeira_icon{
+        width: 55px;
+        @include flex-wrap;
+        align-items: center;
+        padding: 0 10px 0 0;
+
+        img{
+            margin: 0 0 0 auto;
+            width: 27px;
+            height: auto;
+        }
+    }
+    input{
+        width: calc(100% - 55px - 62px);
+        border: none;
+        background: transparent;
+        font-weight: 500;
+        font-size: 18px;
+        color: #192A3E;
+        padding: 0 10px 0 0;
+    }
+    select{
+        width: 62px;
+        border: none;
+        background: transparent;
+        font-weight: 500;
+        font-size: 18px;
+        color: #192A3E;
+        background-image: url(./assets/icon/select_1.svg);
+        background-repeat: no-repeat;
+        background-position: calc(100% - 9px) center;
+    }
+}
+
+@mixin button_1($width) {
+    width: $width;
+    max-width: 100%;
+    height: 50px;
+    border: none;
+    border-radius: 10px;
+    color: white;
+    background: #0071CE;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-size: 14px;
+
+    @include hover_effect(#003d6f);
+}
+
+@mixin input_form {
+    label{
+        display: block;
+        margin: 0 0 5px;
+        font-size: 14px;
+        line-height: 16px;
+        color: #000000;
+    }
+    >div{
+        width: 100%;
+        height: 50px;
+        border: 1px solid #D4D4D4;
+        border-radius: 10px;
+        background: white;
+
+        &.pais{
+            position: relative;
+            padding: 0 0 0 34px;
+
+            img{
+                position: absolute;
+                left: 13px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+        }
+        &.copy{
+            position: relative;
+            padding-right: 60px;
+
+            button{
+                border: none;
+                background: transparent;
+                position: absolute;
+                right: 7px;
+                top: 50%;
+                transform: translateY(-50%);
+                padding: 0;
+            }
+        }
+        input, select{
+            font-size: 14px;
+            color: #74798C;
+            width: 100%;
+            height: 100%;
+            padding: 0 16px;
+            background-color: transparent;
+            border: none;
+        }
+        input{
+            &::placeholder{
+                color: #74798C;
+            }
+        }
+        select{
+            padding: 0 30px 0 20px;
+            background-image: url(assets/icon/select_3.svg);
+            background-repeat: no-repeat;
+            background-position: calc(100% - 14px) center;
+        }
+    }
+}
+
+@mixin modal_header {
+    border-top: 4px solid #0071CE;
+
+    button.fechar{
+        background: transparent;
+        border: none;
+        padding: 0;
+        width: 30px;
+        height: 30px;
+        position: absolute;
+        right: 14px;
+        top: 17px;
+
+        svg{}
+    }
+
+    @media (max-width: 550px){
+        border-top: 3px solid #0071CE;
+    }
+}
+
+@mixin hover_effect($bg) {
+    position: relative;
+    overflow: hidden;
+    transition: all .05s;
+    
+    &:hover{
+        border: 1px solid $bg;
+        border-right-width: 4px;
+        border-bottom-width: 2px;
+        text-shadow: 0px 0px 0px $bg;
+    }
+}

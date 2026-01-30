@@ -1,0 +1,14 @@
+<ion-content [scrollEvents]="true" (ionScroll)="logScrolling($event)">
+    <div class="content">
+        <app-send-money></app-send-money>
+        <app-statistic></app-statistic>
+        <app-transactions-filter></app-transactions-filter>
+
+        <app-transactions-list titulo="Need your attention" [warning]="true" [lista]=""></app-transactions-list>
+        <app-transactions-list titulo="send today" [warning]="false" [lista]=""></app-transactions-list>
+        <app-transactions-list titulo="history" [warning]="false" [lista]=""></app-transactions-list>
+        <app-pagination></app-pagination>
+
+        <app-message-footer></app-message-footer>
+    </div>
+</ion-content>

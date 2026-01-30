@@ -1,0 +1,107 @@
+@import './../../../../../../mixins.scss';
+
+app-transfer-completed{
+    width: 100%;
+
+    >div{
+        @include flex-wrap;
+        justify-content: center;
+        align-items: center;
+        padding: 30px 90px 30px 30px;
+        background: white;
+        border-radius: 14px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+        margin: 0 0 50px;
+        @include animation_drop(.6s);
+
+        img{
+            max-width: 368px;
+            height: auto;
+        }
+        >div{
+            width: 445px;
+            margin: 0 0 0 67px;
+
+            h2{
+                text-transform: uppercase;
+                font-weight: 500;
+                font-size: 26px;
+                letter-spacing: .8px;
+                color: #000000;
+                margin: 0 0 10px;
+            }
+            h3{
+                text-transform: uppercase;
+                font-weight: 500;
+                font-size: 18px;
+                line-height: 22px;
+                letter-spacing: .8px;
+                color: #616161;
+                margin: 0 0 17px;
+            }
+            p{
+                font-size: 15px;
+                line-height: 22px;
+                color: #616161;
+                margin: 0 0 60px;
+            }
+            button{
+                @include button_1(220px);
+            }
+        }
+    }
+
+    @media (max-width: 1100px){
+        >div{
+            margin: 0;
+            padding: 30px;
+
+            img{
+                max-width: 300px;
+            }
+            >div{
+                margin: 0;
+                width: 100%;
+
+                h2{
+                    max-width: 500px;
+                    margin: 0 auto 5px;
+                    text-align: center;
+                }
+                h3{
+                    max-width: 500px;
+                    margin: 0 auto 10px;
+                    text-align: center;
+                }
+                p{
+                    max-width: 500px;
+                    margin: 0 auto 40px;
+                    text-align: center;
+                }
+                button{
+                    display: block;
+                    margin: 0 auto;
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            border-radius: 0;
+            padding: 20px 25px 50px;
+
+            img{
+                max-width: 220px;
+            }
+            >div{
+                h2{
+                    font-size: 24px;
+                }
+                h3{
+                    font-size: 16px;
+                    line-height: 18px;
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,34 @@
+<header [class.active]="!this.global.menu" [class.hide]="this.global.menu_hide">
+  <img class="logo" src="assets/img/logo_header.png" alt="">
+
+  <div class="dados" (click)="open_modal()">
+    <p class="nome">Eduardo Ferreira Gomes</p>
+    <div class="image" style="background-image: url(assets/img/avatar.png)"></div>
+  </div>
+  <button class="perfil" routerDirection="root" routerLink="/app/perfil" lines="none" detail="false" routerLinkActive="selected">Meu perfil</button>
+  <button class="sair">Sair</button>
+  <button class="fechar" routerDirection="root" routerLink="{{ this.global.lastpage }}" lines="none" detail="false" routerLinkActive="selected"><svg xmlns="http://www.w3.org/2000/svg" width="22.516" height="22.514" viewBox="0 0 22.516 22.514"><g transform="translate(0 -0.016)"><g transform="translate(0 0.016)"><path d="M13.737,11.273l8.418-8.419a1.234,1.234,0,0,0,0-1.741L21.418.376a1.235,1.235,0,0,0-1.742,0L11.258,8.794,2.839.376A1.234,1.234,0,0,0,1.1.376L.36,1.113a1.232,1.232,0,0,0,0,1.741l8.418,8.419L.36,19.691a1.235,1.235,0,0,0,0,1.742l.738.738a1.234,1.234,0,0,0,1.741,0l8.419-8.418,8.418,8.418a1.222,1.222,0,0,0,.871.36h0a1.222,1.222,0,0,0,.871-.36l.738-.738a1.235,1.235,0,0,0,0-1.742Z" transform="translate(0 -0.016)" fill="#0071ce"/></g></g></svg></button>
+</header>
+
+<div class="mobile_modal" [class.active]="modal_open">
+  <button class="fechar" (click)="open_modal()"><svg xmlns="http://www.w3.org/2000/svg" width="17.691" height="17.689" viewBox="0 0 17.691 17.689"><g transform="translate(0 0)"><path d="M10.794,8.861l6.614-6.615a.969.969,0,0,0,0-1.368L16.828.3A.97.97,0,0,0,15.46.3L8.846,6.913,2.231.3A.969.969,0,0,0,.863.3L.283.878a.968.968,0,0,0,0,1.368L6.9,8.861.283,15.475a.97.97,0,0,0,0,1.369l.58.579a.969.969,0,0,0,1.368,0l6.615-6.614,6.614,6.614a.96.96,0,0,0,.684.282h0a.96.96,0,0,0,.684-.282l.58-.579a.97.97,0,0,0,0-1.368Z" transform="translate(0 -0.016)" fill="#0071ce"/></g></svg></button>
+  <h2>Eduardo Ferreira Gomes</h2>
+  <button class="modal_button" (click)="open_modal()" routerDirection="root" routerLink="/app/perfil" lines="none" detail="false" routerLinkActive="selected">Meu perfil</button>
+  <button class="modal_button">Sair</button>
+</div>
+
+<ion-content [fullscreen]="true">
+  <div class="content_root">
+    <app-profile *ngIf="page == 'perfil'"></app-profile>
+
+    <app-home *ngIf="page == 'home'"></app-home>
+    <app-beneficiaries *ngIf="page == 'beneficiarios'"></app-beneficiaries>
+    <app-send-cash *ngIf="page == 'enviar-dinheiro'"></app-send-cash>
+    <app-my-documents *ngIf="page == 'meus-documentos'"></app-my-documents>
+    <app-my-vouchers *ngIf="page == 'meus-vouchers'"></app-my-vouchers>
+    <app-invite-friends *ngIf="page == 'convidar-amigos'"></app-invite-friends>
+
+    <app-mobile-menu active_page="{{page}}" [class.hide]="this.global.menu_mobile_hide"></app-mobile-menu>
+  </div>
+</ion-content>
+

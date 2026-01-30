@@ -1,0 +1,27 @@
+<div>
+  <div class="head_carousel">
+    <h3>documentos enviados</h3>
+    <div class="buttons">
+      <button class="prev" (click)="slidePrev()"><svg xmlns="http://www.w3.org/2000/svg" width="6.179" height="10.517" viewBox="0 0 6.179 10.517"><g transform="translate(6.179 10.517) rotate(180)"><g transform="translate(0)"><path d="M6.011,4.848,1.331.168a.577.577,0,0,0-.814,0L.172.513a.576.576,0,0,0,0,.814L4.1,5.256.168,9.191a.577.577,0,0,0,0,.814l.345.344a.577.577,0,0,0,.814,0L6.011,5.665a.581.581,0,0,0,0-.816Z" fill="#a0a5ba"/></g></g></svg></button>
+      <button class="next" (click)="swipeNext()"><svg xmlns="http://www.w3.org/2000/svg" width="6.179" height="10.517" viewBox="0 0 6.179 10.517"><g transform="translate(0)"><path d="M107.489,4.848l-4.68-4.68a.577.577,0,0,0-.814,0l-.345.345a.576.576,0,0,0,0,.814l3.93,3.93-3.934,3.934a.577.577,0,0,0,0,.814l.345.344a.577.577,0,0,0,.814,0l4.685-4.684a.581.581,0,0,0,0-.816Z" transform="translate(-101.478 0)" fill="#a0a5ba"/></g></svg></button>
+    </div>
+  </div>
+
+  <div class="carousel">
+    <ion-slides [options]="slideOpts" pager="true" #mySlider>
+      <ion-slide>
+        <div>
+          <img src="assets/img/cnh.png" alt="">
+          <p>Verso da sua carteira de motorista</p>
+        </div>
+      </ion-slide>
+  
+      <ion-slide><div><img src="assets/img/cnh.png" alt=""><p>Verso da sua carteira de motorista</p></div></ion-slide>
+      <ion-slide><div><img src="assets/img/cnh.png" alt=""><p>Verso da sua carteira de motorista</p></div></ion-slide>
+      <ion-slide><div><img src="assets/img/cnh.png" alt=""><p>Verso da sua carteira de motorista</p></div></ion-slide>
+      <ion-slide><div><img src="assets/img/cnh.png" alt=""><p>Verso da sua carteira de motorista</p></div></ion-slide>
+      <ion-slide><div><img src="assets/img/cnh.png" alt=""><p>Verso da sua carteira de motorista</p></div></ion-slide>
+      <ion-slide><div><img src="assets/img/cnh.png" alt=""><p>Verso da sua carteira de motorista</p></div></ion-slide>
+   </ion-slides>
+  </div>
+</div>

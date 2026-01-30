@@ -1,0 +1,321 @@
+@import './../../../../../../../mixins.scss';
+
+app-add-document{
+    button.mobile_button{
+        display: none;
+        position: relative;
+        width: calc(100% - 50px);
+        height: 56px;
+        margin: 0 auto 10px;
+        border: none;
+        border-radius: 8px;
+        background-color: white;
+        box-shadow: 0 2px 6px rgb(0 0 0 / 6%);
+        font-weight: 500;
+        text-transform: uppercase;
+        text-align: left;
+        font-size: 15px;
+        letter-spacing: .8px;
+        color: #0071CE;
+        padding: 0 45px;
+        background-image: url(./../../../../../../../assets/icon/meus_documentos/warning.svg);
+        background-position: 15px center;
+        background-repeat: no-repeat;
+
+        &.checked{
+            background-image: url(./../../../../../../../assets/icon/meus_documentos/checked.svg);
+        }
+
+        &:before{
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 15px;
+            height: 15px;
+            background-image: url(./../../../../../../../assets/icon/beneficiario/arrow.svg);
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: 7px;
+        }
+    }
+
+    >div{
+        padding: 31px 30px 36px;
+        margin: 0 0 24px;
+        border-radius: 14px;
+        background: white;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+
+        .mobile_header{
+            display: none;
+            position: relative;
+            width: 100%;
+            padding: 20px 60px 15px 25px;
+            @include modal_header;
+        }
+
+        .title_select{
+            @include flex-wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin: 0 0 23px;
+
+            h3{
+                width: 137px;
+                text-transform: uppercase;
+                font-weight: 500;
+                font-size: 15px;
+                line-height: 22px;
+                letter-spacing: .8px;
+                color: #0071CE;
+                margin: 0;
+            }
+
+            @include input_form;
+            >div{
+                width: 505px;
+
+                select{}
+            }
+        }
+        .images_content{
+            @include flex-wrap;
+            justify-content: space-between;
+            margin: 0 0 35px;
+
+            p{
+                width: 137px;
+                font-size: 13px;
+                line-height: 15px;
+                color: #000000;
+                margin: 0;
+            }
+
+            .images{
+                @include flex-wrap;
+                justify-content: space-between;
+                width: 505px;
+
+                >div{
+                    position: relative;
+                    width: calc((100% - 22px) / 2);
+                    height: 150px;
+
+                    input[type="file"]{ display: none; }
+                    label{
+                        @include flex-wrap;
+                        justify-content: center;
+                        align-items: center;
+                        position: absolute;
+                        left: 0;
+                        top: 0;
+                        width: 100%;
+                        height: 100%;
+                        border: 1px dashed rgba(87, 87, 87, 0.4);
+                        border-radius: 10px;
+
+                        &.active{
+                            border: 2px solid #00CE4B;
+    
+                            &:before{
+                                content: '';
+                                position: absolute;
+                                width: 16px;
+                                height: 16px;
+                                border: 2px solid #00CE4B;
+                                border-radius: 50%;
+                                top: -7px;
+                                right: -9px;
+                                background-color: white;
+                                background-image: url(./../../../../../../../assets/icon/check_2.svg);
+                                background-position: center;
+                                background-size: 10px;
+                                background-repeat: no-repeat;
+                            }
+                        }
+
+                        span{
+                            display: block;
+                            width: 137px;
+                            height: 96px;
+                            font-size: 13px;
+                            line-height: 14px;
+                            color: #74798C;
+                            text-align: center;
+                            padding: 35px 0 0;
+                            margin: 20px calc((100% - 137px) / 2) 0;
+                            background-image: url(./../../../../../../../assets/icon/meus_documentos/upload.svg);
+                            background-position: center top;
+                            background-repeat: no-repeat;
+
+                            &.imagem_enviada{
+                                height: auto;
+                                margin: 0 calc((100% - 137px) / 2) -30px;
+                                padding: 0;
+                                background-image: none;
+                            }
+                        }
+                        img{
+                            max-width: 115px;
+                            max-height: 70px;
+                        }
+                    }
+                }
+            }
+        }
+        .input_content{
+            @include flex-wrap;
+            justify-content: space-between;
+
+            .item{
+                width: calc((100% - (15px * 2)) / 3);
+                @include input_form;
+            }
+        }
+        button.enviar{
+            @include button_1(calc(100% - 50px));
+            margin: 0 auto;
+            display: none;
+        }
+    }
+
+    @media (max-width: 1180px){
+        >div{
+            .title_select{
+                >div{
+                    width: calc(100% - 137px);
+                }
+            }
+            .images_content{
+                .images{
+                    width: calc(100% - 137px);
+                }
+            }
+        }
+    }
+    @media (max-width: 1000px){
+        >div{
+            padding: 25px;
+
+            .title_select{
+                h3{
+                    width: 100%;
+                    margin: 0 0 3px;
+                }
+    
+                >div{
+                    width: 100%;
+                }
+            }
+            .images_content{
+                margin: 0 0 25px;
+
+                p{
+                    width: 100%;
+                    margin: 0 0 15px;
+                }
+    
+                .images{
+                    width: 100%;
+                }
+            }
+            .input_content{
+                .item{
+                    width: 100%;
+                    margin: 0 0 10px;
+                }
+            }
+        }
+    }
+    @media (max-width: 850px){
+        >div{
+            .input_content{
+                .item{
+                    width: calc((100% - 35px) / 3);
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        button.mobile_button{
+            display: block;
+        }
+        >div{
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            padding: 0 0 30px;
+            border-radius: 0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 10;
+
+            &.open{
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .mobile_header{
+                display: block;
+            }
+    
+            .title_select{
+                padding: 0 25px;
+
+                h3{
+                    margin: 0 0 13px;
+                }
+            }
+            .images_content{
+                padding: 0 25px;
+
+                .images{
+                    >div{
+                        width: calc((100% - 18px) / 2);
+                        height: 105px;
+
+                        &.full_width{
+                            width: 100%;
+                        }
+
+                        label{
+                            span{
+                                width: 115px;
+                                height: 70px;
+                                font-size: 12px;
+                                line-height: 13px;
+                                background-size: 15px;
+                                padding: 20px 0 0;
+                                margin: 10px calc((100% - 115px) / 2) 0;
+
+                                &.imagem_enviada{
+                                    margin: 0 calc((100% - 115px) / 2) -15px;
+                                }
+                            }
+                            img{
+                                max-width: 100px;
+                                max-height: 48px;
+                            }
+                        }
+                    }
+                }
+            }
+            .input_content{
+                padding: 0 25px;
+                margin: 0 0 10px;
+
+                .item{
+                    width: 100%;
+                }
+            }
+            button.enviar{
+                display: block;
+            }
+        }
+    }
+}

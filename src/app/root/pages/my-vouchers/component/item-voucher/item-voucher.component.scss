@@ -1,0 +1,107 @@
+@import './../../../../../../mixins.scss';
+
+app-item-voucher{
+    >div{
+        background: white;
+        height: 77px;
+        max-width: 945px;
+        width: 100%;
+        @include flex-wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 12px;
+        padding: 0 24px;
+
+        >div{
+            &.code{
+                width: 14%;
+            }
+            &.expire{
+                width: 14%;
+            }
+            &.details{
+                width: 56%;
+            }
+            &.order{
+                width: 16%;
+            }
+    
+            label{
+                display: block;
+                font-weight: 500;
+                font-size: 12px;
+                line-height: 13px;
+                color: #AAAAAA;
+                margin: 0 0 3px;
+            }
+            p{
+                font-size: 15px;
+                line-height: 17px;
+                color: #323C47;
+                margin: 0;
+
+                b{
+                    font-size: 13px;
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1200px){
+        >div{
+            >div{
+                &.code{
+                    width: 115px;
+                }
+                &.expire{
+                    width: 95px;
+                }
+                &.details{
+                    width: calc(100% - 115px - 95px - 130px);
+                }
+                &.order{
+                    width: 130px;
+                }
+            }
+        }
+    }
+    @media (max-width: 800px){
+        >div{
+            height: auto;
+            padding: 5px 0;
+            margin: 0 0 20px;
+
+            >div{
+                width: 100% !important;
+                padding: 10px 25px;
+                border-bottom: 1px solid #E2E2E2;
+
+                &:last-child{
+                    border-bottom: none;
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            >div{
+                label{
+                    font-size: 14px;
+                    line-height: 15px;
+                    color: #AAAAAA;
+                    margin: 0 0 4px;
+                }
+                p{
+                    font-size: 14px;
+                    line-height: 15px;
+
+                    b{
+                        font-size: 14px;
+                        line-height: 15px;
+                        font-weight: normal;
+                    }
+                }
+            }
+        }
+    }
+}

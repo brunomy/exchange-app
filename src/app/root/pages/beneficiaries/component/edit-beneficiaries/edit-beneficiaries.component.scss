@@ -1,0 +1,145 @@
+@import './../../../../../../mixins.scss';
+
+app-edit-beneficiaries{
+    >div{
+        border-top: 1px solid #BFC5DB;
+        padding: 34px 28px 29px;
+        @include animation_drop(.6s);
+        
+        .mobile_header{
+            display: none;
+            position: relative;
+            padding: 20px 60px 25px 25px;
+            @include modal_header;
+
+            h3{
+                margin: 0;
+                text-transform: uppercase;
+                font-weight: bold;
+                font-size: 18px;
+                line-height: 21px;
+                color: #323C47;
+            }
+        }
+
+        .form_content{
+            @include flex-wrap;
+            justify-content: space-between;
+
+            >div{
+                width: 39%;
+                min-width: 330px;
+                @include flex-wrap;
+                justify-content: space-between;
+
+                h3{
+                    width: 100%;
+                    font-weight: 500;
+                    font-size: 16px;
+                    line-height: 22px;
+                    text-transform: uppercase;
+                    color: #329D95;
+                    margin: 0 0 10px;
+                }
+                .item{
+                    width: 100%;
+                    margin: 0 0 17px;
+                    @include input_form;
+
+                    &.half_item{
+                        width: calc((100% - 10px) / 2);
+                    }
+                }
+            }
+        }
+
+        .button_content{
+            @include flex-wrap;
+            justify-content: flex-end;
+            padding: 5px 0 0;
+
+            button{
+                width: 158px;
+                height: 40px;
+                border: 1px solid #0071CE;
+                border-radius: 10px;
+                background: transparent;
+                font-weight: bold;
+                font-size: 13px;
+                text-transform: uppercase;
+                margin: 0 0 0 10px;
+
+                &.salvar{
+                    background: #0071CE;
+                    color: white;
+
+                    @include hover_effect(#003d6f);
+                }
+                &.cancelar{
+                    color: #0071CE;
+
+                    @include hover_effect(#0071CE);
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1050px){
+        >div{
+            .form_content{
+                >div{
+                    width: 100%;
+                    margin: 0 0 15px;
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        z-index: 20;
+        background: white;
+
+        >div{
+            padding: 0;
+            border: none;
+
+            .mobile_header{
+                display: block;
+            }
+            .form_content{
+                padding: 0 25px;
+                width: 100%;
+
+                >div{
+                    min-width: initial;
+
+                    h3{
+                        font-size: 14px;
+                    }
+                    .item{
+                        &.half_item{
+                            width: 100%;
+                        }
+                    }
+                }
+            }
+    
+            .button_content{
+                max-width: 310px;
+                margin: 0 auto;
+                justify-content: space-between;
+                padding: 5px 0 35px;
+
+                button{
+                    margin: 0;
+                    width: 150px;
+                }
+            }
+        }
+    }
+}

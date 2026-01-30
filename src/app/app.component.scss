@@ -1,0 +1,112 @@
+@import "./../mixins.scss";
+
+ion-app{
+  --background: white;
+  background: white;
+
+  ion-split-pane{
+    max-width: 1920px;
+    margin: 0 auto;
+    transition: all .2s;
+
+    &.active{
+      padding: 0 0 0 255px;      
+
+      ion-menu{
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+  
+    ion-menu{
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 255px;
+      border: none;
+      transition: all .2s;
+      opacity: 0;
+      pointer-events: none;
+
+      ion-content{
+        width: 255px;
+
+        ion-list{
+          background: white;
+          height: 100%;
+    
+          ion-list-header{
+            padding: 15px 0 0;
+            margin: 0 0 45px;
+    
+            img{
+              margin: 0 auto;
+            }
+          }
+    
+          ion-menu-toggle{
+            >div{
+              background: white;
+              pointer-events: none;
+    
+              &.selected{
+                button{
+                  background: #0071CE;
+                  color: #FFFFFF !important;
+    
+                  svg{
+                    *{
+                      fill: #FFFFFF !important;
+                    }
+                  }
+                }
+              }
+    
+              button{
+                position: relative;
+                pointer-events: all;
+                cursor: pointer;
+                font-weight: 500;
+                font-size: 14px;
+                color: #74798C;
+                width: 195px;
+                height: 48px;
+                @include flex-wrap;
+                align-items: center;
+                margin: 0 auto 12px;
+                padding: 0 0 0 63px;
+                border-radius: 8px;
+                background: transparent;
+
+                &:hover{
+                  color: #0071ce;
+
+                  svg{
+                    *{
+                      fill: #0071ce;
+                    }
+                  }
+                }
+    
+                svg{
+                  position: absolute;
+                  left: 19px;
+                  top: 50%;
+                  transform: translateY(-50%);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 990px){
+    ion-split-pane{
+      ion-menu{
+        display: none;
+      }
+    }
+  }
+}

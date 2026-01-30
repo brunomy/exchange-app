@@ -1,0 +1,116 @@
+@import './../../../../../../mixins.scss';
+
+app-summary{
+    >div{
+        width: 385px;
+        min-height: 570px;
+        border-radius: 14px;
+        background: white;
+        padding: 17px 24px 25px;
+        @include animation_drop(.6s);
+
+        img{
+            display: block;
+            margin: 0 auto 23px;
+        }
+        >div{
+            h2{
+                position: relative;
+                text-transform: uppercase;
+                font-weight: bold;
+                font-size: 14px;
+                line-height: 22px;
+                color: #000000;
+                margin: 0 0 20px;
+                padding: 0 0 0 15px;
+
+                &::before{
+                    content: '';
+                    position: absolute;
+                    width: 5px;
+                    height: 12px;
+                    background: #0071CE;
+                    left: 0;
+                    top: 50%;
+                    transform: translateY(-50%);
+                }
+            }
+            .dados{
+                p{
+                    @include flex-wrap;
+                    justify-content: space-between;
+                    align-items: center;
+                    font-size: 14px;
+                    line-height: 22px;
+                    color: #000000;
+                    margin: 0;
+
+                    span{
+                        width: 42%;
+                        color: #000000;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1100px){
+        >div{
+            width: 330px;
+            min-height: initial;
+            padding: 17px 20px 25px;
+
+            img{
+                width: 180px;
+            }
+            >div{
+                .dados{
+                    p{
+                        font-size: 12px;
+                        line-height: 20px;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 850px){
+        order: 0;
+        width: 100%;
+        margin: 0 0 25px;
+
+        &.mobile_hide{ display: none; }
+
+        >div{
+            width: 100%;
+            
+            img{ display: none; }
+            >div{
+                .dados{
+                    p{
+                        max-width: 320px;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        margin: 0 0 20px;
+
+        >div{
+            border-radius: 0;
+            padding: 15px 25px 20px;
+
+            >div{
+                h2{
+                    font-size: 13px;
+                }
+                .dados{
+                    p{
+                        font-size: 11px;
+                        line-height: 21px;
+                    }
+                }
+            }
+        }
+    }
+}

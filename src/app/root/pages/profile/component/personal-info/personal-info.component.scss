@@ -1,0 +1,103 @@
+@import './../../../../../../mixins.scss';
+
+app-personal-info{
+    >div{
+        @include flex-wrap;
+        justify-content: space-between;
+        padding: 44px 50px 50px 38px;
+        @include animation_drop(.3s);
+
+        .avatar{
+            position: relative;
+            width: 154px;
+            height: 154px;
+            border-radius: 50%;
+            background-color: #e3e3e3;
+            background-position: center;
+            background-size: cover;
+
+            input[type="file"]{ display: none }
+            label{
+                position: absolute;
+                bottom: -15px;
+                right: 22px;
+
+                svg{}
+            }
+        }
+        .form_content{
+            width: calc(100% - (154px + 70px));
+            @include flex-wrap;
+            justify-content: space-between;
+            padding: 7px 0 0;
+
+            >div.item{
+                width: 100%;
+                margin: 0 0 25px;
+
+                &.half_item{
+                    width: calc((100% - 16px) / 2);
+                }
+
+                @include input_form;
+            }
+            button.enviar{
+                @include button_1(210px);
+            }
+        }
+    }
+
+    @media (max-width: 1150px){
+        >div{
+            .form_content{
+                width: calc(100% - (154px + 30px));
+            }
+        }
+    }
+    @media (max-width: 850px){
+        >div{
+            padding: 35px 35px 40px;
+
+            .avatar{
+                margin: 0 auto 35px;
+            }
+            .form_content{
+                width: 100%;
+
+                button.enviar{
+                    width: 310px;
+                    margin: 0 auto;
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 25px 0 35px;
+
+            .avatar{
+                width: 132px;
+                height: 132px;
+                margin: 0 auto 17px;
+
+                label{
+                    right: 19px;
+
+                    svg{
+                        width: 37px;
+                        height: auto;
+                    }
+                }
+            }
+            .form_content{
+                >div.item{
+                    margin: 0 0 20px;
+                    
+                    &.half_item{
+                        width: 100%;
+                    }
+                }
+            }
+        }
+    }
+}

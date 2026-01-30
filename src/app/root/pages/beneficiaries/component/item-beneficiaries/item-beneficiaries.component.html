@@ -1,0 +1,44 @@
+<div>
+  <div>
+    <img src="assets/icon/paises/{{bandeira}}.svg" alt="" class="bandeira">
+
+    <div class="nome">
+      <h3>Douglas Oliveira Borges</h3>
+    </div>
+  
+    <div class="dados_list">
+      <div class="pais">
+        <label>País</label>
+        <p>Brazil</p>
+      </div>
+  
+      <div class="tipo">
+        <label>Tipo</label>
+        <p>Bank Account</p>
+      </div>
+  
+      <div class="banco">
+        <label>Banco</label>
+        <p>001- Banco do Brasil S.A</p>
+      </div>
+  
+      <div class="agencia">
+        <label>Agência</label>
+        <p>0265</p>
+      </div>
+  
+      <div class="conta">
+        <label>Conta</label>
+        <p>42234234</p>
+      </div>
+    </div>
+
+    <div class="buttons_content">
+      <button class="enviar_dineiro" routerDirection="root" routerLink="/app/enviar-dinheiro" lines="none" detail="false" routerLinkActive="selected">Enviar dinheiro</button>
+      <button class="editar" (click)="open_edit()" [class.active]="open">Editar beneficiário</button>
+    </div>
+  </div>
+
+  <app-edit-beneficiaries *ngIf="open"  title="editar beneficiário" (resposta)="close_edit($event)"></app-edit-beneficiaries>
+</div>
+

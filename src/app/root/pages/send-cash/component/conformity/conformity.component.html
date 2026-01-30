@@ -1,0 +1,17 @@
+<div>
+  <div class="head_content">
+    <h2>WE ARE GOING TO NEED SOME DOCUMENTS</h2>
+    <p>Precisaremos  de <b>3 tipos de documentos</b> para dar continuidade lorem ipsum lorem ipsum lorem lorem ipums</p>
+  </div>
+
+  <div class="documentos_content">
+    <app-add-document title="Documento 1:" [id]="1"></app-add-document>
+    <app-add-document title="Documento 2:" [id]="2"></app-add-document>
+    <app-add-document title="Documento 3:" [id]="3"></app-add-document>
+  </div>
+
+  <div class="button_content">
+    <button class="voltar" (click)="mudar_page(-1)">voltar</button>
+    <button class="continuar" (click)="mudar_page(3)">continuar</button>
+  </div>
+</div>

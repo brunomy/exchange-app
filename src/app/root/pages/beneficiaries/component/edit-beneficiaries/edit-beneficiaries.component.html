@@ -1,0 +1,115 @@
+<div>
+  <div class="mobile_header">
+    <h3>{{ title }}</h3>
+    <button class="fechar" (click)="cancelar()"><svg xmlns="http://www.w3.org/2000/svg" width="17.691" height="17.689" viewBox="0 0 17.691 17.689"><g transform="translate(0 0)"><path d="M10.794,8.861l6.614-6.615a.969.969,0,0,0,0-1.368L16.828.3A.97.97,0,0,0,15.46.3L8.846,6.913,2.231.3A.969.969,0,0,0,.863.3L.283.878a.968.968,0,0,0,0,1.368L6.9,8.861.283,15.475a.97.97,0,0,0,0,1.369l.58.579a.969.969,0,0,0,1.368,0l6.615-6.614,6.614,6.614a.96.96,0,0,0,.684.282h0a.96.96,0,0,0,.684-.282l.58-.579a.97.97,0,0,0,0-1.368Z" transform="translate(0 -0.016)" fill="#0071ce"/></g></svg></button>
+  </div>
+
+  <div class="form_content">
+    <div>
+      <h3>informações pessoais</h3>
+
+      <div class="item">
+        <label>País</label>
+        <div class="pais">
+          <img src="assets/icon/paises/{{pais}}.svg" alt="">
+          <select name="" id="" [(ngModel)]="pais">
+            <option value="br">Brasil</option>
+            <option value="eu">Estados unidos</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Método de entrega</label>
+        <div>
+          <select name="" id="">
+            <option value="">Bank account</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Cidade</label>
+        <div>
+          <select name="" id="">
+            <option value="">Goiânia</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Nome</label>
+        <div>
+          <input type="text">
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Sobrenome</label>
+        <div>
+          <input type="text">
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3>Bank account</h3>
+
+      <div class="item half_item">
+        <label>Tipo de documento</label>
+        <div>
+          <select name="" id="">
+            <option value="">CPF</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item half_item">
+        <label>Número do documento</label>
+        <div>
+          <input type="text">
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Local de pagamento</label>
+        <div>
+          <select name="" id="">
+            <option value="">001-  banco do Brasil S.A</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Agência ou código de classificação</label>
+        <div>
+          <input type="text">
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Conta</label>
+        <div>
+          <select name="" id="">
+            <option value="">124233423</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="item">
+        <label>Tipo</label>
+        <div>
+          <select name="" id="">
+            <option value="">Conta corrente</option>
+          </select>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="button_content">
+    <button class="salvar" (click)="salvar()">salvar</button>
+    <button class="cancelar" (click)="cancelar()">cancelar</button>
+  </div>
+</div>

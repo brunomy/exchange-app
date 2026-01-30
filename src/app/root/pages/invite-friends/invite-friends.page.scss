@@ -1,0 +1,10 @@
+@import './../../../../mixins.scss';
+
+app-invite-friends{
+    ion-content{
+        >div.content{
+            @include content;
+            max-width: 940px;
+        }
+    }
+}

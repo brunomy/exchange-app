@@ -1,0 +1,17 @@
+@mixin animation_drop($seg){
+    animation-name: animation_drop;
+    animation-duration: $seg;
+    animation-iteration-count: 1;
+    animation-delay: 0;
+
+    @keyframes animation_drop {
+        0%{
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        100%{
+            opacity: 1;
+            transform: translateY(0px);
+        }
+    }
+}

@@ -1,0 +1,132 @@
+@import './../../../../../../mixins.scss';
+
+app-transactions-filter{
+    >div{
+        @include flex-wrap;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0 0 21px;
+
+        h3{
+            margin: 0;
+            font-weight: 500;
+            font-size: 18px;
+            line-height: 21px;
+            letter-spacing: .8px;
+            text-transform: uppercase;
+            color: #0071CE;
+        }
+
+        button.filtro_mobile{
+            display: none;
+            justify-content: space-between;
+            align-items: center;
+            background: white;
+            border: 1px solid #C3C7D8;
+            width: 88px;
+            height: 29px;
+            border-radius: 5px;
+            padding: 0 13px 0 14px;
+            font-weight: 500;
+            font-size: 12px;
+            color: #A0A5BA;
+
+            &.active{
+                svg{
+                    &.filtro{
+                        display: none;
+                    }
+                    &.close_filtro{
+                        display: block;
+                    }
+                }
+            }
+
+            svg{
+                &.filtro{}
+                &.close_filtro{
+                    display: none;
+                }
+            }
+        }
+
+        >div{
+            @include flex-wrap;
+            align-items: center;
+
+            select{
+                width: 100px;
+                margin: 0 0 0 9px;
+                @include select_1;
+
+                &.size_2{
+                    width: 153px;
+                }
+            }
+            input{
+                @include input_1;
+                width: 200px;
+                margin: 0 0 0 5px;
+                background-repeat: no-repeat;
+                background-position: calc(100% - 10px) center;
+                padding: 0 30px 0 12px;
+                background-image: url(./../../../../../../assets/icon/lupa_1.svg);
+            }
+        }
+    }
+
+    @media (max-width: 1150px){
+        >div{
+            h3{
+                margin: 0 0 10px;
+            }
+    
+            >div{
+                width: 100%;
+
+                select{
+                    &:first-child{
+                        margin: 0;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 650px){
+        >div{
+            padding: 0 25px;
+
+            h3{
+                font-size: 15px;
+                line-height: 17px;
+                margin: 0;
+            }
+    
+            button.filtro_mobile{
+                @include flex-wrap;
+            }
+    
+            >div{
+                padding: 13px 0 0;
+                display: none;
+
+                &.active{
+                    @include flex-wrap;
+                }
+
+                select{
+                    margin-bottom: 8px !important;
+
+                    &.size_2{
+                        width: 100%;
+                        margin: 0;
+                    }
+                }
+                input{
+                    width: 100%;
+                    margin: 0;
+                }
+            }
+        }
+    }
+}
